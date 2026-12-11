@@ -33,8 +33,9 @@ void halDMAInit(void)
 
     // TODO 4: Ausloeser waehlen. Die DMA soll nicht von Hand gestartet werden,
     //         sondern von der Interrupt-Flagge des ADC12. Das steht in DMACTL0,
-    //         Feld DMA0TSEL. Die Nummer der Quelle finden Sie in der
-    //         DMA-Trigger-Tabelle des Family User Guide.
+    //         Feld DMA0TSEL. Die Nummer der Quelle steht im Datenblatt
+    //         des MSP430F5335, Tabelle 9-11 "DMA Trigger Assignments",
+    //         uebernommen in DMA.md, Abschnitt "Ausloeser".
 
     // TODO 5: Quelladresse = erstes Ergebnisregister des ADC (ADC12MEM0),
     //         Zieladresse  = sensor_Data.ADCBuffer[0].

@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 400 m
+180 400 l
+180 500 l
+100 500 l
+h
+</path>
+<text pos="140 512" stroke="black" type="label" halign="center" valign="center" size="large">VL53L1X</text>
+<path stroke="black" fill="white" pen="normal">
+160 462 m
+180 462 l
+180 482 l
+160 482 l
+h
+</path>
+<text pos="150 472" stroke="black" type="label" halign="right" valign="center">Sender</text>
+<path stroke="black" fill="white" pen="normal">
+160 418 m
+180 418 l
+180 438 l
+160 438 l
+h
+</path>
+<text pos="150 428" stroke="black" type="label" halign="right" valign="center">Empf\"anger</text>
+<path stroke="black" fill="darkgray" pen="normal">
+420 390 m
+436 390 l
+436 510 l
+420 510 l
+h
+</path>
+<text pos="428 522" stroke="black" type="label" halign="center" valign="center" size="large">Hindernis</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+180 472 m
+420 472 l
+</path>
+<text pos="300 482" stroke="black" type="label" halign="center" valign="bottom">Lichtimpuls</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+420 428 m
+180 428 l
+</path>
+<text pos="300 418" stroke="black" type="label" halign="center" valign="top">Reflexion</text>
+<path stroke="black" pen="normal" arrow="normal/normal" rarrow="normal/normal">
+180 370 m
+420 370 l
+</path>
+<path stroke="black" pen="normal" dash="dotted">
+180 362 m
+180 400 l
+</path>
+<path stroke="black" pen="normal" dash="dotted">
+420 362 m
+420 390 l
+</path>
+<text pos="300 358" stroke="black" type="label" halign="center" valign="top" size="large">$d$</text>
+<text pos="300 320" stroke="black" type="label" halign="center" valign="center" size="Large">$\displaystyle d = \frac{c \cdot t}{2}$</text>
+<text pos="300 290" stroke="darkgray" type="label" halign="center" valign="center">$t$: Laufzeit hin und zur\"uck, $c$: Lichtgeschwindigkeit</text>
+</page>
+</ipe>

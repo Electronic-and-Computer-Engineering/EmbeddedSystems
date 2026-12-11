@@ -15,10 +15,12 @@
 #define ADC_MAX_VALUE       4095        // 12 Bit
 #define ADC_VREF_MV         2500        // interne Referenz, 2,5 V
 
-// Reihenfolge in der Sequenz und damit auch im Puffer
-#define ADC_CH_DIST_RIGHT   0           // A0
-#define ADC_CH_DIST_LEFT    1           // A1
-#define ADC_CH_DIST_FRONT   2           // A2
+// Reihenfolge in der Sequenz und damit auch im Puffer.
+// Die IR-Sensoren sind frei montierbar - die Namen sagen deshalb nichts
+// ueber die Position am Fahrzeug. Die steht in driverSensorsLUT.c.
+#define ADC_CH_IR1          0           // A0
+#define ADC_CH_IR2          1           // A1
+#define ADC_CH_IR3          2           // A2
 #define ADC_CH_VBAT         3           // A3
 
 typedef struct {

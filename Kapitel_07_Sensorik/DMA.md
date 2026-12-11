@@ -3,156 +3,138 @@
 # DMA am MSP430
 
 ## Inhalt
-- [Wozu überhaupt](#wozu-überhaupt)
-- [Was ein Kanal braucht](#was-ein-kanal-braucht)
+- [Wozu DMA](#wozu-dma)
 - [Transfermodi](#transfermodi)
 - [Adressmodi](#adressmodi)
-- [Triggerquelle](#triggerquelle)
+- [Auslöser](#auslöser)
 - [Register](#register)
-- [Die Kopplung an den ADC12](#die-kopplung-an-den-adc12)
+- [Kopplung an den ADC](#kopplung-an-den-adc)
+- [Was vorgegeben ist](#was-vorgegeben-ist)
+- [[AUFGABE] DMA ohne ADC (optional)](#aufgabe-dma-ohne-adc-optional)
 
-**Family User Guide**
-- Kapitel 11: DMA Controller *(im [Family Guide](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/166/MSP430x6-Family-User-Guide.pdf) über das Inhaltsverzeichnis)*
-  - 11.1 Introduction und Figure 11-1 (Blockdiagramm)
-  - 11.2.1 Addressing Modes
-  - 11.2.2 Transfer Modes
-
----
-
-## Wozu überhaupt
-
-Ihre ADC-Serviceroutine tut nichts anderes, als vier Register in ein Array zu kopieren. Dafür wird bei jeder Sequenz der laufende Code unterbrochen, der Kontext gesichert, ein paar Zuweisungen ausgeführt und der Kontext wiederhergestellt.
-
-Genau diese Arbeit kann der **DMA-Controller** übernehmen: Er kopiert Daten zwischen Speicherstellen, ohne dass die CPU beteiligt ist. Der MSP430F5335 hat dafür **sechs unabhängige Kanäle** (DMA0 bis DMA5).
-
-Der Gewinn ist dreifach:
-
-- **Keine Interruptlast pro Messwert.** Bei 120 Hz und vier Kanälen sind das 480 eingesparte Registerzugriffe pro Sekunde samt Kontextwechsel.
-- **Die Daten sind vollständig oder gar nicht da.** Die CPU sieht den Puffer erst, wenn der ganze Block übertragen ist – kein halb gefülltes Array.
-- **Der Controller kann schlafen.** Ein DMA-Transfer läuft auch im Low-Power-Modus, die CPU muss dafür nicht aufwachen.
-
-> Der DMA stiehlt sich seine Takte vom Bus: Während eines Transfers steht die CPU für einen Takt. Bei vier Words pro Sequenz ist das nicht messbar – bei einem Burst-Block über hunderte Words schon.
+**Family User Guide**, Kapitel 11: 11.1 Introduction · 11.2.1 Addressing Modes · 11.2.2 Transfer Modes
+**Datenblatt MSP430F5335** (SLAS721F): Tabelle 9-11 *DMA Trigger Assignments*
 
 ---
 
-## Was ein Kanal braucht
+## Wozu DMA
 
-Ein DMA-Kanal ist mit vier Angaben vollständig beschrieben:
+Der DMA-Controller (Direct Memory Access) kopiert Daten zwischen zwei Adressen, ohne dass dafür Code läuft. Ausgelöst wird er von einem Ereignis, etwa dem Interrupt-Flag einer Peripherie. Der MSP430F5335 hat sechs Kanäle, DMA0 bis DMA5.
 
-| Angabe | Register | Beispiel |
-|---|---|---|
-| **Woher** | `DMAxSA` | `&ADC12MEM0` |
-| **Wohin** | `DMAxDA` | `&sensor_Data.ADCBuffer[0]` |
-| **Wie viel** | `DMAxSZ` | 4 Words |
-| **Wann** | `DMACTL0` | ADC12IFG |
+Ein Kanal braucht vier Angaben: **Quelle**, **Ziel**, **Anzahl** der Wörter und **Auslöser**.
 
-Dazu kommt in `DMAxCTL`, **wie** übertragen wird: Transfermodus, Verhalten der beiden Adressen, Wortbreite und ob ein Interrupt kommen soll.
-
----
+Jeder Transfer dauert zwei MCLK-Takte. In dieser Zeit ist die CPU angehalten – gewonnen wird, dass dafür weder eine Schleife noch eine Serviceroutine je Wert nötig ist.
 
 ## Transfermodi
 
-`DMADTx` in `DMAxCTL` legt fest, wie viel pro Triggerereignis läuft und ob der Kanal danach aktiv bleibt:
+Feld `DMADT` in `DMAxCTL`:
 
-| Makro | Modus | Pro Trigger | Danach |
-|---|---|---|---|
-| `DMADT_0` | Single | ein Wort | `DMAEN` wird nach `DMAxSZ` Transfers gelöscht |
-| `DMADT_1` | Block | ganzer Block | `DMAEN` gelöscht |
-| `DMADT_2`, `DMADT_3` | Burst-Block | ganzer Block, CPU blockiert | `DMAEN` gelöscht |
-| `DMADT_4` | Repeated Single | ein Wort | bleibt aktiv |
-| `DMADT_5` | **Repeated Block** | ganzer Block | bleibt aktiv |
-| `DMADT_6`, `DMADT_7` | Repeated Burst-Block | ganzer Block, CPU blockiert | bleibt aktiv |
+| `DMADT` | Modus | je Auslöser |
+|---|---|---|
+| 0 | Single | ein Wort |
+| 1 | Block | ganzer Block |
+| 2, 3 | Burst-Block | ganzer Block, CPU läuft zwischendurch |
+| 4 | Repeated Single | ein Wort, Kanal bleibt aktiv |
+| 5 | **Repeated Block** | ganzer Block, Kanal bleibt aktiv |
+| 6, 7 | Repeated Burst-Block | wie Burst-Block, Kanal bleibt aktiv |
 
-Die Unterscheidung, die hier zählt, ist **einmalig gegen wiederholt**. Bei allen nicht wiederholten Modi löscht die Hardware `DMAEN`, sobald `DMAxSZ` abgearbeitet ist – der nächste Transfer müsste von Hand wieder freigegeben werden. Für eine laufende Messung ist das falsch.
-
----
+Bei den nicht wiederholten Modi schaltet sich der Kanal nach dem Block ab und muss neu freigegeben werden.
 
 ## Adressmodi
 
-`DMASRCINCRx` und `DMADSTINCRx` bestimmen, was nach jedem einzelnen Transfer mit der jeweiligen Adresse passiert:
+Felder `DMASRCINCR` und `DMADSTINCR` in `DMAxCTL`:
 
-| Bits | Makro | Verhalten |
+| Wert | Adresse |
+|---|---|
+| 0, 1 | bleibt gleich |
+| 2 | wird verringert |
+| 3 | wird erhöht |
+
+`DMASRCBYTE` und `DMADSTBYTE` gelöscht bedeutet Wortbreite – der Reset-Zustand.
+
+## Auslöser
+
+Der Auslöser steht nicht in `DMAxCTL`, sondern in `DMACTL0` bis `DMACTL2`, Feld `DMAxTSEL`. Jede Nummer steht für ein Interrupt-Flag einer Peripherie: Wird das Flag gesetzt, startet der Transfer.
+
+**DMA-Auslöser des MSP430F5335** (Datenblatt SLAS721F, Tabelle 9-11 *DMA Trigger Assignments*):
+
+| `DMAxTSEL` | Auslöser | Modul |
 |---|---|---|
-| `00`, `01` | `_0`, `_1` | Adresse bleibt stehen |
-| `10` | `_2` | Adresse wird verringert |
-| `11` | `_3` | Adresse wird erhöht |
+| 0 | `DMAREQ` | Software |
+| 1 | `TA0CCR0` CCIFG | TimerA0 |
+| 2 | `TA0CCR2` CCIFG | TimerA0 |
+| 3 | `TA1CCR0` CCIFG | TimerA1 |
+| 4 | `TA1CCR2` CCIFG | TimerA1 |
+| 5 | `TA2CCR0` CCIFG | TimerA2 |
+| 6 | `TA2CCR2` CCIFG | TimerA2 |
+| 7 | `TBCCR0` CCIFG | TimerB0 |
+| 8 | `TBCCR2` CCIFG | TimerB0 |
+| 9 … 15 | reserviert | – |
+| 16 | `UCA0RXIFG` | USCI A0 – UART Debug |
+| 17 | `UCA0TXIFG` | USCI A0 – UART Debug |
+| 18 | `UCB0RXIFG` | USCI B0 – I2C |
+| 19 | `UCB0TXIFG` | USCI B0 – I2C |
+| 20 | `UCA1RXIFG` | USCI A1 – UART AUX |
+| 21 | `UCA1TXIFG` | USCI A1 – UART AUX |
+| 22 | `UCB1RXIFG` | USCI B1 – SPI Display |
+| 23 | `UCB1TXIFG` | USCI B1 – SPI Display |
+| **24** | **`ADC12IFGx`** | **ADC12_A – am Crazy Car verwendet** |
+| 25, 26 | `DAC12_0IFG`, `DAC12_1IFG` | nur bei Bausteinen mit DAC12_A, sonst reserviert |
+| 27, 28 | reserviert | – |
+| 29 | MPY ready | Hardware-Multiplizierer |
+| 30 | `DMAxIFG` des vorigen Kanals | Kanal 0: `DMA5IFG`, Kanal 1: `DMA0IFG`, Kanal 2: `DMA1IFG` … |
+| 31 | `DMAE0` | externer Pin |
 
-Wichtig: Beim Start eines Blocks werden beide Adressen auf die Werte zurückgesetzt, die in `DMAxSA` und `DMAxDA` stehen. Der nächste Block schreibt also wieder an den Anfang des Puffers – ohne dass im Programm etwas nachgeführt werden müsste.
+Ein reservierter Auslöser löst nichts aus. Mit Nummer 30 lassen sich Kanäle verketten: Ist der eine fertig, startet der nächste.
 
-Für vier aufeinanderfolgende Ergebnisregister in ein Array heißt das: **beide Seiten inkrementierend**. `ADC12MEM0` bis `ADC12MEM3` liegen lückenlos hintereinander im Adressraum, genau wie die vier Elemente des Zielarrays.
-
-> **Deshalb ist der Zielpuffer ein Array und kein Struct mit vier benannten Feldern.** Bei einem Array garantiert die Sprache, dass die Elemente lückenlos und in Reihenfolge liegen. Bei einem Struct entscheidet der Compiler über Ausrichtung und Reihenfolge – der DMA würde dann irgendwohin schreiben.
-
-Die Wortbreite steht in `DMASRCBYTE` und `DMADSTBYTE`. Der ADC liefert 12 Bit in einem 16-Bit-Register, Quelle und Ziel sind also beide **Word** – der Reset-Zustand, es ist nichts zu setzen.
-
----
-
-## Triggerquelle
-
-Welches Ereignis den Kanal auslöst, steht nicht in `DMAxCTL`, sondern in den Registern `DMACTL0` bis `DMACTL2` – zwei Kanäle pro Register:
-
-```c
-DMACTL0 |= DMA0TSEL_24;      // Kanal 0 wird von ADC12IFG getriggert
-```
-
-Die Kennzahl `24` ist der Eintrag für den ADC12 in der Trigger-Tabelle des Family User Guide. Dort stehen auch alle anderen: Timer, USCI, Komparator, ein externer Pin, oder `DMAREQ` als reiner Softwareauslöser.
-
-> **Das Flag wird nicht von Ihnen gelöscht.** Der DMA quittiert `ADC12IFG` selbst, indem er `ADC12MEMx` liest. Wer zusätzlich den ADC-Interrupt freigibt, bekommt deshalb eine ISR, die ein längst geleertes Register ausliest.
-
----
+Im Sequenzbetrieb des ADC kommt der Auslöser nach der **letzten** Wandlung der Sequenz. Die DMA liest dann die Ergebnisregister und löscht damit deren Flags.
 
 ## Register
 
-| Register | Relevante Bits | Bedeutung |
+| Register | Bits | Bedeutung |
 |---|---|---|
 | `DMAxCTL` | `DMADTx` | Transfermodus |
-| | `DMASRCINCRx`, `DMADSTINCRx` | Verhalten der Adressen |
-| | `DMASRCBYTE`, `DMADSTBYTE` | Wortbreite, gelöscht = Word |
-| | `DMAEN` | Kanal aktiv |
-| | `DMAIE` | Interrupt nach vollständigem Block |
-| | `DMAIFG` | Interrupt-Flag |
-| | `DMAABORT` | Transfer wurde abgebrochen |
-| `DMAxSA` | – | Quelladresse, 20 Bit |
-| `DMAxDA` | – | Zieladresse, 20 Bit |
+| | `DMASRCINCRx`, `DMADSTINCRx` | Adressmodus |
+| | `DMAEN` | Kanal ein |
+| | `DMAIE`, `DMAIFG` | Interrupt nach vollständigem Block |
+| | `DMAREQ` | Softwareauslöser |
+| `DMAxSA`, `DMAxDA` | – | Quell- und Zieladresse, 20 Bit |
 | `DMAxSZ` | – | Anzahl der Transfers je Block |
-| `DMACTL0` … `2` | `DMAxTSELx` | Triggerquelle je Kanal |
-| `DMAIV` | – | Vektorregister, alle sechs Kanäle teilen sich einen Interruptvektor |
+| `DMACTL0` … `2` | `DMAxTSELx` | Auslöser |
 
-Adressregister sind 20 Bit breit, Zeiger im Small-Memory-Model 16 Bit. Die Zuweisung braucht deshalb eine Typumwandlung:
+Die Adressregister sind 20 Bit breit. Die Zuweisung braucht eine Typumwandlung:
 
 ```c
 DMA0SA = (__SFR_FARPTR)&ADC12MEM0;
 ```
 
-Ohne sie warnt der Compiler – und je nach Einstellung landet eine abgeschnittene Adresse im Register.
+## Kopplung an den ADC
+
+1. `TB0.1` startet die Sequenz, der ADC wandelt A0 … A3.
+2. Nach der letzten Wandlung löst das ADC-Flag DMA0 aus.
+3. DMA0 kopiert vier Wörter nach `sensor_Data.ADCBuffer`.
+4. Der Block ist voll, die DMA-ISR läuft: Mittelwert nach `ADCFiltered`, `ADCrdy` setzen, `ADC12ENC` aus und wieder ein.
+
+Fehlt in Schritt 4 das Umschalten von `ADC12ENC`, stehen plausible Werte im Puffer, die sich nie wieder ändern.
+
+## Was vorgegeben ist
+
+| | |
+|---|---|
+| `halDMA.h` | Prototyp, `DMA_BLOCK_SIZE` |
+| `halDMA.c`, Serviceroutine | vollständig |
+| `halDMA.c`, `halDMAInit()` | **Ihre Arbeit** – TODO 1 bis 7 |
 
 ---
 
-## Die Kopplung an den ADC12
+## [AUFGABE] DMA ohne ADC (optional)
 
-Alles zusammen ergibt diese Kette:
+Die DMA kann auch Speicher in Speicher kopieren, ausgelöst von der Software.
 
-```
-TB0.1  ──►  ADC12 misst A0..A3  ──►  ADC12IFG  ──►  DMA0 kopiert 4 Words
-                                                         │
-                                                         ▼
-                                              Block fertig  →  DMA-ISR
-                                                         │
-                                                         ├─ Mittelwert bilden
-                                                         ├─ ADCrdy = 1
-                                                         └─ ADC12ENC aus/ein
-```
-
-Die CPU läuft erst beim letzten Pfeil wieder los – einmal pro Sequenz statt viermal.
-
-**Der letzte Schritt ist der unauffälligste und der wichtigste.** Nach einer abgeschlossenen Sequenz nimmt der ADC12 keinen neuen Trigger an, solange `ADC12ENC` gesetzt bleibt. Das Bit muss gelöscht und wieder gesetzt werden, sonst läuft die Messung genau einmal:
-
-```c
-ADC12CTL0 &= ~ADC12ENC;
-ADC12CTL0 |=  ADC12ENC;
-```
-
-Ein Fehler an dieser Stelle sieht im Debugger aus wie ein DMA-Problem: Der Puffer enthält plausible Werte, sie ändern sich nur nie wieder.
+1. Zwei Arrays mit je 64 `unsigned int` anlegen, das erste mit Testwerten füllen.
+2. Mit einer `for`-Schleife ins zweite kopieren. Messpin davor setzen, danach löschen, Dauer am Analog Discovery messen.
+3. Dasselbe mit DMA-Kanal 1: Blocktransfer, beide Adressen erhöhen, Auslöser `DMAREQ`, 64 Wörter. Kanal einschalten, mit `DMAREQ` in `DMA1CTL` starten, Dauer messen.
+4. **[Meilensteinüberprüfung]** Die CPU ist während des Blocktransfers angehalten. Was gewinnt man trotzdem gegenüber der Schleife?
 
 ---
 

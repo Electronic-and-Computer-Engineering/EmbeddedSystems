@@ -21,41 +21,44 @@ void driverTofInit(void)
 
 void driverTofSetAllAddresses(void)
 {
+    // halToFSetShut(pin, 0): XSHUT LOW  -> Sensor im Reset
+    // halToFSetShut(pin, 1): XSHUT HIGH -> Sensor laeuft
+
     tofStatus = 0;
 
     // alle Sensoren in Reset -> alle haben danach wieder Adresse 0x29
-    halSetToFXshut(TOF_XSHUT_LEFT,  false);
-    halSetToFXshut(TOF_XSHUT_MID,   false);
-    halSetToFXshut(TOF_XSHUT_RIGHT, false);
+    halToFSetShut(TOF_XSHUT_LEFT, 0);
+    halToFSetShut(TOF_XSHUT_MID, 0);
+    halToFSetShut(TOF_XSHUT_RIGHT, 0);
     delayMsBlocked(2);
 
     // einzeln freigeben, dann antwortet immer nur einer auf 0x29
     // bei Fehler: Bit setzen und Sensor zurueck in Reset, sonst stoert er den naechsten auf 0x29
-    halSetToFXshut(TOF_XSHUT_LEFT, true);
+    halToFSetShut(TOF_XSHUT_LEFT, 1);
     delayMsBlocked(2);                          // Sensor erst booten lassen, vorher nicht ansprechen
     if (driverTofWaitBoot(TOF_ADDR_DEFAULT) != 0 ||
         VL53L1X_SetI2CAddress(TOF_ADDR_DEFAULT, TOF_ADDR_LEFT << 1) != 0)   // API erwartet 8-Bit-Adresse
     {
         tofStatus |= TOF_LEFT;
-        halSetToFXshut(TOF_XSHUT_LEFT, false);
+        halToFSetShut(TOF_XSHUT_LEFT, 0);
     }
 
-    halSetToFXshut(TOF_XSHUT_MID, true);
+    halToFSetShut(TOF_XSHUT_MID, 1);
     delayMsBlocked(2);                          // Sensor erst booten lassen, vorher nicht ansprechen
     if (driverTofWaitBoot(TOF_ADDR_DEFAULT) != 0 ||
         VL53L1X_SetI2CAddress(TOF_ADDR_DEFAULT, TOF_ADDR_MID << 1) != 0)
     {
         tofStatus |= TOF_MID;
-        halSetToFXshut(TOF_XSHUT_MID, false);
+        halToFSetShut(TOF_XSHUT_MID, 0);
     }
 
-    halSetToFXshut(TOF_XSHUT_RIGHT, true);
+    halToFSetShut(TOF_XSHUT_RIGHT, 1);
     delayMsBlocked(2);                          // Sensor erst booten lassen, vorher nicht ansprechen
     if (driverTofWaitBoot(TOF_ADDR_DEFAULT) != 0 ||
         VL53L1X_SetI2CAddress(TOF_ADDR_DEFAULT, TOF_ADDR_RIGHT << 1) != 0)
     {
         tofStatus |= TOF_RIGHT;
-        halSetToFXshut(TOF_XSHUT_RIGHT, false);
+        halToFSetShut(TOF_XSHUT_RIGHT, 0);
     }
 }
 

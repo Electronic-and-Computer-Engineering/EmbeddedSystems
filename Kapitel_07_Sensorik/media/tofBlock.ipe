@@ -1,0 +1,211 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<text pos="150 724" stroke="black" type="label" halign="right" valign="center" size="Large">DL</text>
+<text pos="150 589" stroke="black" type="label" halign="right" valign="center" size="Large">extLib</text>
+<text pos="150 454" stroke="black" type="label" halign="right" valign="center" size="Large">HAL</text>
+<text pos="150 324" stroke="black" type="label" halign="right" valign="center" size="Large">HW</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+170 700 m
+370 700 l
+370 748 l
+170 748 l
+h
+</path>
+<text pos="270.0 731" stroke="black" type="label" halign="center" valign="center" size="large">\texttt{driverTof.c}</text>
+<text pos="270.0 715" stroke="black" type="label" halign="center" valign="center">Init, Adressvergabe, Abfrage</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+170 610 m
+370 610 l
+370 658 l
+170 658 l
+h
+</path>
+<text pos="270.0 641" stroke="black" type="label" halign="center" valign="center" size="large">\texttt{VL53L1X\_api.c}</text>
+<text pos="270.0 625" stroke="black" type="label" halign="center" valign="center">Bibliothek von ST</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+170 520 m
+370 520 l
+370 568 l
+170 568 l
+h
+</path>
+<text pos="270.0 551" stroke="black" type="label" halign="center" valign="center" size="large">\texttt{vl53l1\_platform.c}</text>
+<text pos="270.0 535" stroke="black" type="label" halign="center" valign="center">Registerzugriff $\to$ I2C</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+170 430 m
+370 430 l
+370 478 l
+170 478 l
+h
+</path>
+<text pos="270.0 461" stroke="black" type="label" halign="center" valign="center" size="large">\texttt{halUSCIB0.c}</text>
+<text pos="270.0 445" stroke="black" type="label" halign="center" valign="center">I2C-Master UCB0</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+400 430 m
+580 430 l
+580 478 l
+400 478 l
+h
+</path>
+<text pos="490.0 461" stroke="black" type="label" halign="center" valign="center" size="large">\texttt{halGPIO.c}</text>
+<text pos="490.0 445" stroke="black" type="label" halign="center" valign="center">\texttt{halToFSetShut()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+270 700 m
+270 658 l
+</path>
+<text pos="278 679" stroke="darkgray" type="label" halign="left" valign="center">\texttt{VL53L1X\_GetDistance()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+270 610 m
+270 568 l
+</path>
+<text pos="278 589" stroke="darkgray" type="label" halign="left" valign="center">\texttt{VL53L1\_RdWord()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+270 520 m
+270 478 l
+</path>
+<text pos="278 499" stroke="darkgray" type="label" halign="left" valign="center">\texttt{halI2CWriteRead()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+370 724 m
+490 724 l
+490 478 l
+</path>
+<text pos="498 600" stroke="darkgray" type="label" halign="left" valign="center">Reset / Freigabe</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+170 300 m
+290 300 l
+290 348 l
+170 348 l
+h
+</path>
+<text pos="230.0 331" stroke="black" type="label" halign="center" valign="center">VL53L1X links</text>
+<text pos="230.0 315" stroke="black" type="label" halign="center" valign="center">\texttt{0x30}</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+305 300 m
+425 300 l
+425 348 l
+305 348 l
+h
+</path>
+<text pos="365.0 331" stroke="black" type="label" halign="center" valign="center">VL53L1X Mitte</text>
+<text pos="365.0 315" stroke="black" type="label" halign="center" valign="center">\texttt{0x31}</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+440 300 m
+560 300 l
+560 348 l
+440 348 l
+h
+</path>
+<text pos="500.0 331" stroke="black" type="label" halign="center" valign="center">VL53L1X rechts</text>
+<text pos="500.0 315" stroke="black" type="label" halign="center" valign="center">\texttt{0x32}</text>
+<path stroke="black" pen="heavier">
+270 430 m
+270 380 l
+</path>
+<path stroke="black" pen="fat">
+230 380 m
+500 380 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+230 380 m
+230 348 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+365 380 m
+365 348 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+500 380 m
+500 348 l
+</path>
+<text pos="278 404" stroke="darkgray" type="label" halign="left" valign="center">I2C: SDA, SCL</text>
+<path stroke="black" pen="heavier" dash="dashed">
+580 454 m
+600 454 l
+600 270 l
+</path>
+<path stroke="black" pen="heavier" dash="dashed">
+220 270 m
+600 270 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal" dash="dashed">
+220 270 m
+220 300 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal" dash="dashed">
+355 270 m
+355 300 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal" dash="dashed">
+490 270 m
+490 300 l
+</path>
+<text pos="608 360" stroke="darkgray" type="label" halign="left" valign="center">XSHUT</text>
+<text pos="608 346" stroke="darkgray" type="label" halign="left" valign="center">je Sensor</text>
+<text pos="608 332" stroke="darkgray" type="label" halign="left" valign="center">eine Leitung</text>
+</page>
+</ipe>

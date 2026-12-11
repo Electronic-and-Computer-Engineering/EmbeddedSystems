@@ -1,212 +1,176 @@
 [⬅ Zurück zur Aufgabenstellung](README.md)
 
-# ADC12_A am MSP430
+# Der ADC12_A am MSP430
 
 ## Inhalt
-- [Das SAR-Prinzip](#das-sar-prinzip)
+- [SAR-Prinzip](#sar-prinzip)
 - [Sample and Hold](#sample-and-hold)
-- [Referenzspannung und Auflösung](#referenzspannung-und-auflösung)
-- [Sequenz statt Einzelmessung](#sequenz-statt-einzelmessung)
-- [Trigger aus dem TimerB0](#trigger-aus-dem-timerb0)
+- [Referenz und Auflösung](#referenz-und-auflösung)
+- [Sequenz und Auslöser](#sequenz-und-auslöser)
 - [Register](#register)
-- [Die Sharp-Sensoren am Crazy Car](#die-sharp-sensoren-am-crazy-car)
+- [Die Sharp-Sensoren](#die-sharp-sensoren)
+- [Kennlinien](#kennlinien)
+- [Lookup-Table](#lookup-table)
+- [Kalibrieren mit MATLAB](#kalibrieren-mit-matlab)
+- [Spannungsteiler](#spannungsteiler)
+- [Was vorgegeben ist](#was-vorgegeben-ist)
 
-**Family User Guide**
-- Kapitel 28: ADC12_A *(im [Family Guide](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/166/MSP430x6-Family-User-Guide.pdf) über das Inhaltsverzeichnis)*
-  - 28.1 Introduction und Figure 28-1 (Blockdiagramm)
-  - 28.2.7 Conversion Modes
-  - 28.3 Registerbeschreibungen
+**Family User Guide**, Kapitel 28: 28.1 Introduction · 28.2.5 Sample and Conversion Timing · 28.2.7 Conversion Modes · 28.3 Register
 
 ---
 
-## Das SAR-Prinzip
+## SAR-Prinzip
 
-Der MSP430F5335 hat einen **SAR-ADC** (Successive Approximation Register). Er vergleicht die Eingangsspannung bitweise mit einer intern erzeugten Vergleichsspannung – beginnend beim höchstwertigen Bit:
-
-```
-Bit 11 setzen  →  zu groß?  →  Bit wieder löschen
-Bit 10 setzen  →  zu groß?  →  Bit behalten
-...
-Bit 0
-```
-
-Nach zwölf Schritten steht das Ergebnis fest. Daraus folgt direkt die Wandlungsdauer: **13 ADC12CLK-Takte** pro Wandlung, unabhängig vom Messwert.
+Der ADC12_A ist ein **SAR-Wandler** (Successive Approximation Register). Er vergleicht die Eingangsspannung bitweise mit einer intern erzeugten Spannung, beginnend beim höchstwertigen Bit: Ist die Vergleichsspannung zu groß, wird das Bit wieder gelöscht, sonst bleibt es stehen. Nach zwölf Schritten steht das Ergebnis fest; eine Wandlung dauert **13 ADC12CLK-Takte**.
 
 <p align="center">
   <img src="./media/SARExample.png" alt="SAR-Wandlung">
 </p>
 
-Das ist der Grund, warum ein SAR-ADC deterministisch ist: Jede Messung dauert gleich lang. Bei einem Regelkreis zählt genau das – nicht die maximale Abtastrate, sondern dass jede Abtastung zur selben Zeit nach dem Trigger fertig ist.
-
----
-
 ## Sample and Hold
 
-Vor der Wandlung muss die Eingangsspannung erst einmal festgehalten werden. Der Eingang wird über einen Multiplexer auf einen Kondensator geschaltet; dieser lädt sich über den Innenwiderstand der Quelle auf. Das ist ein RC-Glied, und es braucht Zeit.
+Während der zwölf Vergleiche darf sich die Eingangsspannung nicht ändern. Deshalb lädt der Wandler zuerst einen kleinen Kondensator auf die Eingangsspannung (**Sample**) und trennt ihn dann vom Eingang (**Hold**).
 
-| Phase | `SAMPCON` | Was passiert |
+Wie lange geladen werden muss, hängt vom Innenwiderstand der Quelle ab. Je hochohmiger die Quelle, desto länger die Sample-Zeit. Die Formel und die Werte für den Eingang stehen im Family User Guide, Abschnitt *Sample Timing Considerations*. Eingestellt wird die Zeit über `ADC12SHT0x` und `ADC12SHT1x` in Takten von ADC12CLK.
+
+Zu kurz abgetastet heißt: zu klein gemessen, und der Wert hängt vom vorher gemessenen Kanal ab.
+
+## Referenz und Auflösung
+
+Der Rohwert ist das Verhältnis der Eingangsspannung zur Referenz:
+
+$$U_{\text{ein}} = \frac{\text{Rohwert} \cdot U_{\text{ref}}}{4095}$$
+
+Verwendet wird die interne Referenz mit 2,5 V. Was darüber liegt, ergibt 4095.
+
+## Sequenz und Auslöser
+
+Im Modus **Sequence-of-Channels** (`ADC12CONSEQ_1`) wandelt der ADC mehrere Kanäle nacheinander. Jeder Kanal hat ein eigenes Steuer- und Ergebnisregister: `ADC12MCTLx` legt den Eingang fest, `ADC12MEMx` nimmt das Ergebnis auf. Das Bit `ADC12EOS` markiert das letzte Register der Sequenz.
+
+| Speicher | Eingang | Signal |
 |---|---|---|
-| **Sample** | high | Kondensator lädt sich auf die Eingangsspannung auf |
-| **Hold** | low | Eingang wird getrennt, der SAR wandelt |
+| `ADC12MEM0` | A0 | IR1 |
+| `ADC12MEM1` | A1 | IR2 |
+| `ADC12MEM2` | A2 | IR3 |
+| `ADC12MEM3` | A3 | Batterie, `ADC12EOS` |
 
-Die Sample-Zeit wird in `ADC12CTL0` über `ADC12SHT0x` und `ADC12SHT1x` eingestellt – in ADC12CLK-Takten, von 4 bis 1024. `ADC12SHT0x` gilt für die Speicher `ADC12MEM0` bis `7`, `ADC12SHT1x` für `8` bis `15`.
+Gestartet wird die Sequenz über `ADC12SHSx`:
 
-> **Zu kurz abgetastet heißt: zu klein gemessen.** Der Kondensator ist dann noch nicht fertig geladen, und das Ergebnis hängt vom vorher gemessenen Kanal ab. Der Fehler sieht aus wie ein Sensorfehler, ist aber einer der Konfiguration. Hochohmige Quellen – und ein Sharp-Sensor ist eine – brauchen eine lange Sample-Zeit.
-
----
-
-## Referenzspannung und Auflösung
-
-Der Zahlenwert sagt nichts, solange die Referenzspannung unbekannt ist. Bei 12 Bit gilt:
-
-$$\text{Ergebnis} = 4095 \cdot \frac{V_{in}}{V_{REF}} \qquad\qquad \text{LSB} = \frac{V_{REF}}{4096}$$
-
-Der MSP430F5335 hat ein eigenes Referenzmodul (`REFCTL0`) mit wählbarer Spannung – 1,5 V, 2,0 V oder 2,5 V. Auf dem Crazy Car wird **2,5 V** verwendet, erzeugt vom internen Referenzmodul und über `ADC12SREF_1` als `V(R+)` auf den Wandler gelegt; `V(R-)` ist AVSS.
-
-| | Wert |
+| `ADC12SHSx` | Auslöser |
 |---|---|
-| Auflösung | 12 Bit, 0 … 4095 |
-| Referenz | 2,5 V intern |
-| LSB | 2,5 V / 4096 ≈ 0,61 mV |
-| Eingangsbereich | 0 … 2,5 V |
-
-> **Zwei Wege zur Referenz, einer davon tot.** In `ADC12CTL0` stehen ebenfalls Bits namens `ADC12REFON` und `ADC12REF2_5V`. Die stammen aus älteren MSP430-Familien und werden beim F5335 ignoriert, solange `REFMSTR` in `REFCTL0` gesetzt ist – und das ist der Reset-Zustand. Wer nur sie setzt, bekommt keine Referenz und misst Unsinn. Suchen Sie im Family User Guide nach `REFMSTR`, bevor Sie die Referenz konfigurieren.
-
-**Eine Eingangsspannung über 2,5 V liefert 4095 und sonst nichts** – der Wert ist oben abgeschnitten, ohne Fehlermeldung. Deshalb liegt die Batteriespannung nicht direkt am Pin, sondern über einem Spannungsteiler. Dessen Faktor steckt in der Rückrechnung in `driverSensors.c`.
-
----
-
-## Sequenz statt Einzelmessung
-
-Vier Größen sollen gemessen werden, und zwar zusammengehörig. Der ADC12 kann das in einem Durchlauf, über den Modus **Sequence-of-Channels** (`ADC12CONSEQ_1`).
-
-Dafür gibt es 16 Steuerregister `ADC12MCTL0` bis `ADC12MCTL15` und dazu 16 Ergebnisregister `ADC12MEM0` bis `ADC12MEM15`. Jedes `MCTLx` legt fest, **welcher Kanal** in `MEMx` landet und **welche Referenz** dabei gilt:
-
-| Register | Kanal | Signal |
-|---|---|---|
-| `ADC12MCTL0` | A0 | `DISTANCE_RIGHT` |
-| `ADC12MCTL1` | A1 | `DISTANCE_LEFT` |
-| `ADC12MCTL2` | A2 | `DISTANCE_FRONT` |
-| `ADC12MCTL3` | A3 | `VBAT_MEASURE`, zusätzlich `ADC12EOS` |
-
-Das Bit **`ADC12EOS`** im letzten `MCTLx` beendet die Sequenz. Fehlt es, läuft der Wandler über alle 16 Speicher weiter und die Ergebnisse stehen an Stellen, an denen sie niemand sucht.
-
-Zwei weitere Bits in `ADC12CTL0` gehören dazu:
-
-- **`ADC12MSC`** (Multiple Sample and Convert): Nur die *erste* Wandlung wartet auf den Trigger, die folgenden starten selbst, sobald die vorherige fertig ist. Ohne dieses Bit bräuchte jeder Kanal einen eigenen Triggerimpuls.
-- **`ADC12ENC`**: gibt den Wandler frei. Alle Konfigurationsbits dürfen nur geändert werden, solange `ADC12ENC` gelöscht ist – dasselbe Muster wie `UCSWRST` beim USCI aus Einheit 5.
-
----
-
-## Trigger aus dem TimerB0
-
-Abtastzeitpunkte, die eine Hauptschleife bestimmt, sind keine Abtastzeitpunkte – sie verschieben sich mit jedem Programmzweig. Der ADC12 wird deshalb von einem Timer gestartet.
-
-`ADC12SHSx` in `ADC12CTL1` wählt die Quelle:
-
-| `ADC12SHSx` | Quelle |
-|---|---|
-| 0 | `ADC12SC` (Softwarebit) |
+| 0 | Softwarebit `ADC12SC` |
 | 1 | TA0 CCR1 |
 | 2 | TB0 CCR0 |
-| 3 | **TB0 CCR1** |
+| 3 | **TB0 CCR1** – am Crazy Car |
 
-Auf dem Crazy Car ist es TB0.1. Der TimerB0 bekommt dafür einen zweiten Vergleichskanal: `TB0CCR0` legt wie gewohnt die Periode fest, `TB0CCR1` erzeugt mit `OUTMOD_7` die Flanke, die den ADC startet.
-
-```
-TB0CCR0  ────────────────────────┐  Periodendauer  →  Abtastrate
-TB0CCR1  ──┐                     │
-           └── OUTMOD_7 ──► ADC12SHS_3 ──► Sequenz A0,A1,A2,A3
-```
-
-Bei 120 Hz wird alle 8,3 ms eine vollständige Sequenz gemessen. Das ist schnell genug für die Regelung und langsam genug, dass die Sharp-Sensoren einen stabilen Ausgangswert liefern.
-
-**Das ist die eigentliche Aufgabe des TimerB0.** In Einheit 3 hat er die Hintergrundbeleuchtung blinken lassen – das war die Übung am Timer, nicht sein Zweck im Fahrzeug. Ab hier gibt er den Abtasttakt vor, und damit richtet sich seine Periode nach der Abtastrate und nicht mehr nach einer Blinkfrequenz.
-
-Daraus folgt zweierlei:
-
-- `TB0CCR0` legt jetzt 120 Hz fest. Taktquelle, Teiler und Periode gelten für **beide** Vergleichskanäle gemeinsam – eine zweite, unabhängige Periode ist aus einem Timer nicht zu bekommen.
-- Der CCR0-Interrupt aus Einheit 3 entfällt. Wer das Blinken behalten will, muss in der ISR mitzählen: Bei 120 Hz ist jeder 60. Durchlauf eine halbe Sekunde.
-
----
+Mit `ADC12MSC` genügt eine Flanke für die ganze Sequenz. Danach muss `ADC12ENC` einmal gelöscht und wieder gesetzt werden, sonst nimmt der Wandler keinen neuen Auslöser an. Das erledigt die DMA-ISR.
 
 ## Register
-
-Im Blockdiagramm des Moduls lässt sich der Weg eines Messwerts von links nach rechts verfolgen: Multiplexer, Sample-and-Hold, SAR-Kern, Ergebnisspeicher – und darüber die beiden Zweige für Takt und Trigger.
 
 <p align="center">
   <img src="./media/ADCBlock.png" alt="Blockdiagramm ADC12_A">
 </p>
 
-| Register | Relevante Bits | Bedeutung |
+| Register | Bits | Bedeutung |
 |---|---|---|
-| `REFCTL0` | `REFON`, `REFVSEL_x` | internes Referenzmodul, gewählte Spannung |
-| `ADC12CTL0` | `ADC12SHT0x`, `ADC12SHT1x` | Sample-Zeit in ADC12CLK-Takten |
-| | `ADC12MSC` | Folgewandlungen ohne neuen Trigger |
+| `REFCTL0` | `REFON`, `REFVSELx` | interne Referenz ein, Spannung |
+| `ADC12CTL0` | `ADC12SHT0x`, `ADC12SHT1x` | Sample-Zeit |
+| | `ADC12MSC` | Folgewandlungen ohne neuen Auslöser |
 | | `ADC12ON` | Wandler ein |
-| | `ADC12ENC` | Freigabe, muss zum Konfigurieren gelöscht sein |
-| `ADC12CTL1` | `ADC12SHSx` | Triggerquelle |
-| | `ADC12SHP` | `SAMPCON` kommt aus dem Sampling-Timer |
-| | `ADC12SSELx` | Taktquelle (SMCLK) |
-| | `ADC12DIVx` | Teiler für ADC12CLK |
-| | `ADC12CONSEQx` | Wandlungsmodus, `_1` = Sequence-of-Channels |
+| | `ADC12ENC` | Freigabe – zum Konfigurieren gelöscht |
+| `ADC12CTL1` | `ADC12SHSx` | Auslöser |
+| | `ADC12SHP` | Sample-Zeit aus dem Sampling-Timer |
+| | `ADC12SSELx`, `ADC12DIVx` | Taktquelle und Teiler |
+| | `ADC12CONSEQx` | Wandlungsmodus |
 | `ADC12CTL2` | `ADC12RES_2` | 12 Bit |
-| `ADC12MCTLx` | `ADC12INCHx` | Eingangskanal |
-| | `ADC12SREFx` | Referenzauswahl |
-| | `ADC12EOS` | letztes Element der Sequenz |
-| `ADC12MEMx` | – | Ergebnis, Lesen löscht `ADC12IFG.x` |
-| `ADC12IE` | `ADC12IEx` | Interruptfreigabe je Speicher |
-| `ADC12IV` | – | Vektorregister mit Kennzahlen, wie `P1IV` aus Einheit 2 |
+| `ADC12MCTLx` | `ADC12INCHx`, `ADC12SREFx`, `ADC12EOS` | Eingang, Referenz, Sequenzende |
+| `ADC12MEMx` | – | Ergebnis |
 
----
+## Die Sharp-Sensoren
 
-## Die Sharp-Sensoren am Crazy Car
+Die IR-Sensoren arbeiten mit **Triangulation**: Der reflektierte Lichtstrahl trifft je nach Entfernung an einer anderen Stelle auf einen positionsempfindlichen Detektor. Ausgegeben wird eine analoge Spannung.
 
-Die drei Abstandssensoren sind **Sharp GP2Y0A02YK0F**. Sie arbeiten optisch nach dem Triangulationsprinzip: Eine Infrarot-LED sendet einen Strahl aus, der reflektierte Strahl trifft je nach Entfernung an einer anderen Stelle auf einen positionsempfindlichen Detektor. Herauskommt eine **analoge Spannung**.
+<p align="center">
+  <img src="./media/triangulation.png" alt="Triangulationsprinzip" width="500">
+</p>
 
-Diese Kennlinie ist **nicht linear** und nicht einmal eindeutig: Unterhalb von etwa 20 cm fällt die Ausgangsspannung wieder ab, derselbe Spannungswert steht also für zwei verschiedene Entfernungen.
+Am Crazy Car gibt es zwei Typen:
 
-```
- U ▲
-   │      ╭─╮
-   │     ╱   ╲___
-   │    ╱        ╲____
-   │   ╱              ╲______
-   └──┴────┴──────────────────────►  d
-      0   20 cm                      150 cm
-         Mehrdeutig!
-```
+| | GP2Y0A02YK0F | GP2Y0A21YK0F |
+|---|---|---|
+| Messbereich | 20 … 150 cm | 10 … 80 cm |
+| Ausgang im Messbereich | ca. 2,45 V (20 cm) … 0,4 V (150 cm) | ca. 2,3 V (10 cm) … 0,4 V (80 cm) |
+| Spitze unterhalb des Messbereichs | ca. 2,8 V bei 15 cm | ca. 3,1 V bei 6 cm |
+| neuer Wert alle | 38,3 ms ± 9,6 ms | 38,3 ms ± 9,6 ms |
+| Einsatz | weit: vorne, hinten | nah: seitlich |
 
-Drei Eigenschaften dieser Kennlinie müssen Sie kennen, weil sie jede Auswertung bestimmen:
+Welcher Typ an welchem Kanal hängt, steht auf dem Sensor.
 
-**Sie ist nicht linear.** Der doppelte Spannungswert bedeutet nicht die halbe Entfernung. Zwischen 20 und 40 cm ändert sich die Spannung stark, zwischen 100 und 150 cm kaum noch – die Auflösung des Sensors wird mit der Entfernung schlechter, obwohl der ADC immer dieselben 12 Bit liefert.
+## Kennlinien
 
-**Sie ist nicht eindeutig.** Unterhalb von etwa 20 cm fällt die Spannung wieder ab. Derselbe Messwert steht dann für zwei verschiedene Entfernungen – etwa für 10 cm und für 60 cm. Aus einer einzelnen Messung ist nicht entscheidbar, welche von beiden gilt. Für ein Fahrzeug ist das die unangenehmste Eigenschaft überhaupt: Ein Hindernis direkt vor der Nase sieht aus wie freie Fahrt.
+<p align="center">
+  <img src="./media/kennlinie.png" alt="Kennlinie GP2Y0A02YK0F: Ausgangsspannung über der Entfernung, 20 bis 150 cm" width="420">
+  <img src="./media/kennlinieGP2Y0A21.png" alt="Kennlinie GP2Y0A21YK0F: Ausgangsspannung über der Entfernung, 10 bis 80 cm" width="420">
+</p>
 
-**Sie ist exemplarabhängig.** Zwei Sensoren desselben Typs liefern bei gleicher Entfernung nicht genau dieselbe Spannung. Eine Umrechnung, die für einen stimmt, stimmt für den nächsten nur ungefähr.
+*Links GP2Y0A02YK0F, rechts GP2Y0A21YK0F – aus den Datenblättern.*
 
-| | Sharp GP2Y0A02 |
+Beide Kennlinien haben dieselbe Form, und daraus folgt alles Weitere:
+
+- **Nichtlinear.** Die Spannung fällt ungefähr mit dem Kehrwert der Entfernung. Das Datenblatt des GP2Y0A21 zeigt dazu ein zweites Diagramm über 1/L: Dort ist der Verlauf im Messbereich fast eine Gerade.
+- **Die Auflösung nimmt mit der Entfernung ab.** Beim GP2Y0A21 fällt die Spannung zwischen 10 und 20 cm um etwa 1 V, zwischen 60 und 80 cm nur noch um etwa 0,1 V. Bei 0,61 mV je Rohwert sind das rund 1600 Rohwerte für die ersten 10 cm, aber nur rund 160 für die letzten 20 cm.
+- **Mehrdeutig unterhalb des Messbereichs.** Unter der Mindestentfernung fällt die Spannung wieder. Ein Hindernis direkt vor dem Sensor liefert denselben Wert wie eines weiter weg.
+- **Über der Referenz ist Schluss.** Was über 2,5 V liegt, wandelt der ADC zu 4095. Beim GP2Y0A21 ist das unter etwa 9 cm der Fall.
+- **Die Farbe spielt kaum eine Rolle.** Die Kurven für weißes (90 %) und graues Papier (18 %) liegen im Datenblatt fast übereinander.
+- **Jeder Sensor ist etwas anders.** Exemplarstreuung, Einbauhöhe, Neigung und ein Ausschnitt in der Karosserie verschieben die Kurve. Deshalb wird jeder Sensor in seiner Einbaulage kalibriert.
+- **Die Werte rauschen.** Ein neuer Messwert kommt nur alle rund 38 ms; dazwischen schwankt der Ausgang. Die DMA-ISR mittelt deshalb.
+
+## Lookup-Table
+
+Statt einer Formel wird die Kennlinie als Tabelle abgelegt. Ein Eintrag je Rohwert wären 4096 Einträge; es genügen 256, der Index ist der Rohwert um 4 Stellen nach rechts geschoben (`LUT_SHIFT`). Der Eintrag ist der Abstand in mm.
+
+| Rohwert | Index (`>> 4`) | Eintrag |
+|---|---|---|
+| 0 … 15 | 0 | größter Abstand |
+| … | … | … |
+| 4080 … 4095 | 255 | kleinster Abstand |
+
+Die Tabellen in `driverSensorsLUT.c` gelten für den Sensortyp **und** die Einbaulage, in der gemessen wurde. In `irLut[]` bekommt jeder Kanal seine Tabelle.
+
+## Kalibrieren mit MATLAB
+
+Wer einen IR-Sensor umbaut oder genauer messen will, erzeugt seine Tabelle selbst. Dafür gibt es im Ordner `tools/` ein MATLAB-Skript:
+
+| Datei | Inhalt |
 |---|---|
-| Ausgabe | analog, 0,4 … 2,8 V |
-| Messbereich | 20 … 150 cm |
-| Aktualisierung | ca. 25 … 40 Hz |
-| Kennlinie | nichtlinear, unterhalb 20 cm mehrdeutig, exemplarabhängig |
+| `tools/polynomial_ES.m` | Skript: Polynom anpassen, Plot, C-Array ausgeben |
+| `tools/messungen/vorlage.m` | Vorlage für die Messdaten **eines** Sensors |
+| `tools/messungen/GP2Y0A02_referenz.m` | Beispiel: Referenzmessung eines GP2Y0A02 |
 
-> **Der Ausgang reicht über 2,5 V hinaus.** Sehen Sie im Schaltplan nach, was zwischen Sensorausgang und Controllerpin liegt – und was das für Ihre Rückrechnung bedeutet.
+Je Sensor gibt es eine eigene Messdatei; das Skript bearbeitet immer genau einen Sensor.
 
-### Was daraus folgt
+1. **Messen.** Sensor in seiner endgültigen Einbaulage, helles mattes Hindernis in festen Abständen davor, nur im Messbereich laut Datenblatt. Je Abstand `sensor_Data.ADCFiltered[kanal]` im Expressions-Fenster ablesen.
+2. **Messdatei anlegen.** `messungen/vorlage.m` kopieren, z. B. als `IR1_hinten.m`, und `sensorName`, `lutName`, `distanz_mm` und `rohwert` eintragen.
+3. **Skript ausführen.** In `polynomial_ES.m` bei `MESSUNG` den Dateinamen eintragen, ausführen. Der Plot zeigt Messpunkte und Tabelle; im Command Window steht die größte Abweichung an den Messpunkten. Ist sie größer als einige Zentimeter, `POLY_ORDER` von 3 auf 4 erhöhen oder die Messpunkte prüfen.
+4. **Einfügen.** Das ausgegebene Array – im Command Window und in `<lutName>.txt` – in `driverSensorsLUT.c` einfügen, in `driverSensorsLUT.h` mit `extern` bekannt machen und in `irLut[]` dem Kanal zuweisen.
 
-Eine Umrechnung in Millimeter braucht deshalb eine **aufgemessene Tabelle** je Sensortyp, keine Formel. In dieser Einheit lesen Sie die drei Sensoren als Rohwert und beurteilen ihr Verhalten im Debugger – genau an den drei Punkten oben:
+Außerhalb der Messpunkte setzt das Skript den kleinsten bzw. größten gemessenen Abstand ein, statt das Polynom weiterzuführen.
 
-- Fahren Sie ein Hindernis langsam von 150 cm auf 20 cm heran und beobachten Sie, wie ungleichmäßig der Rohwert wächst.
-- Gehen Sie weiter auf 10 cm. Der Wert fällt wieder – notieren Sie, bei welcher Entfernung er denselben Stand hat wie bei etwa 60 cm.
-- Halten Sie dasselbe Hindernis in gleichem Abstand vor zwei verschiedene Sensoren und vergleichen Sie die Rohwerte.
+## Spannungsteiler
 
-Genau deshalb sitzen auf dem Fahrzeug zusätzlich die ToF-Sensoren: Sie liefern Millimeter ohne Kennlinie, ohne Mehrdeutigkeit und ohne Kalibrierung. Der Vergleich der beiden Verfahren – eine Spannung, die man erst deuten muss, gegen eine Zahl, die schon stimmt – ist eine der Lehren dieser Einheit.
+Die Akkuspannung liegt über der Referenz. Ein Spannungsteiler aus R1 und R2 setzt sie herab:
 
-Umgerechnet wird hier nur ein einziger Kanal: die **Batteriespannung**. Dort ist der Zusammenhang linear, der Faktor steht im Schaltplan, und das Ergebnis lässt sich mit dem Multimeter nachprüfen.
+$$U_{\text{ADC}} = U_{\text{Bat}} \cdot \frac{R_2}{R_1 + R_2}$$
 
-Jeder der drei Sensoren hat zusätzlich eine **Freigabeleitung**. Die drei liegen auf drei verschiedenen Ports – das ist kein Fehler, sondern eine Folge des Platinenlayouts, und es bedeutet, dass jeder Port einzeln konfiguriert werden muss. Suchen Sie die Pins im Schaltplan; es sind gewöhnliche GPIO-Ausgänge und sie gehören in `halGPIOInit()`.
+Der Teiler ist hochohmig ausgelegt, damit er den Akku kaum belastet. Die Werte von R1 und R2 stehen im Schaltplan.
+
+## Was vorgegeben ist
+
+| | |
+|---|---|
+| `halADC12.c/.h` | vollständig |
+| `driverSensorsLUT.c/.h` | Tabellen und Zuordnung `irLut[]` |
+| `tools/polynomial_ES.m`, `tools/messungen/` | Tabelle neu erzeugen |
 
 ---
 
