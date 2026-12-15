@@ -216,7 +216,7 @@ Die drei VL53L1X liefern den Abstand in mm über I2C. Der vorgegebene Treiber ve
 |---|---|
 | `driverSensorsIrToMm(channel)` | vorgegeben – Rohwert → Lookup-Table → mm |
 | `driverSensorsGetRaw(channel)` | vorgegeben – Rohwert, zum Kalibrieren |
-| `driverSensorsFetch()` | ToF-Teil vorgegeben, IR, Batterie und Geschwindigkeit **selbst** (TODO 5) |
+| `driverSensorsFetch()` | vorgegeben – holt alle Messwerte in `SensorData` |
 | `driverSensorsGetBatteryMv()` | **selbst** (TODO 1 bis 3) |
 | `driverSensorsBatteryLow()` | **selbst** (TODO 4) |
 
@@ -254,8 +254,8 @@ Die IR-Abstände werden über die vorgegebenen Lookup-Tables umgerechnet. Sie ge
 
    ```c
    /* driverSensors.c – Ergaenzung Einheit 7
-      Vorgegeben: driverSensorsGetRaw(), driverSensorsIrToMm(), ToF-Teil von
-      driverSensorsFetch(). Ihre Arbeit: TODO 1 bis 5. */
+      Vorgegeben: driverSensorsGetRaw(), driverSensorsIrToMm(),
+      driverSensorsFetch(). Ihre Arbeit: TODO 1 bis 4. */
 
    #include "halADC12.h"
    #include "driverTof.h"
@@ -302,17 +302,19 @@ Die IR-Abstände werden über die vorgegebenen Lookup-Tables umgerechnet. Sie ge
        return irLut[channel][halADC12GetValue(channel) >> LUT_SHIFT];
    }
 
-   /* ---- Alle Messwerte --------------------------------------------- */
+   /* ---- Alle Messwerte (vorgegeben) -------------------------------- */
 
    static SensorData sensData;     // bleibt zwischen den Aufrufen erhalten
 
    SensorData driverSensorsFetch(void)
    {
-       // TODO 5: sensData.ir1 .. sensData.ir3 ueber driverSensorsIrToMm(ADC_CH_IR1 .. 3),
-       //         sensData.uBatMv ueber driverSensorsGetBatteryMv(),
-       //         sensData.speed ueber Ihre Funktion aus Einheit 4.
+       sensData.ir1    = driverSensorsIrToMm(ADC_CH_IR1);
+       sensData.ir2    = driverSensorsIrToMm(ADC_CH_IR2);
+       sensData.ir3    = driverSensorsIrToMm(ADC_CH_IR3);
+       sensData.uBatMv = driverSensorsGetBatteryMv();
+       sensData.speed  = driverGetSpeed();      // Ihr Name aus Einheit 4, ggf. anpassen
 
-       // ToF (vorgegeben): schreibt nur bei gueltigem Wert (Rueckgabe 0),
+       // ToF: schreibt nur bei gueltigem Wert (Rueckgabe 0),
        // sonst bleibt der letzte gueltige Wert in sensData stehen.
        driverTofGetDistance(TOF_ADDR_LEFT,  &sensData.tofLeft);
        driverTofGetDistance(TOF_ADDR_MID,   &sensData.tofMid);
