@@ -95,12 +95,15 @@ Genau das macht `driverTofGetDistance()`:
 
 ## Einstellungen nach dem Init
 
-`driverTofInit()` stellt jeden Sensor einmal ein. Die Werte stehen in `driverTof.h`:
+`driverTofInit()` stellt jeden Sensor einmal ein. Die Werte stehen in `driverTof.h`. Drei sinnvolle Varianten – **eingestellt ist B**:
 
-| Sensor | Modus | Timing Budget | ROI | Absicht |
-|---|---|---|---|---|
-| Mitte | lang | 33 ms | 4 × 4 | weit nach vorne, schmal – kein Boden |
-| links, rechts | kurz | 20 ms | 10 × 10 | Wand ist nah, dafür schneller |
+| Variante | Mitte | links, rechts | Eigenschaft |
+|---|---|---|---|
+| A | lang, 33 ms (ca. 30 Hz) | kurz, 20 ms (50 Hz) | genauer, Mitte sieht am weitesten, seltener neue Werte |
+| **B** | **lang, 20 ms (50 Hz)** | **kurz, 15 ms (ca. 66 Hz)** | schnell, Mitte bleibt im Langmodus, etwas mehr Rauschen |
+| C | kurz, 15 ms (ca. 66 Hz) | kurz, 15 ms (ca. 66 Hz) | am schnellsten, Mitte nur noch bis 1,3 m |
+
+Das Sichtfeld ist in allen Varianten gleich: Mitte 4 × 4 (schmal, kein Boden), Seiten 10 × 10. Längere Timing Budgets messen genauer und weiter, liefern aber seltener einen neuen Wert; 15 ms gibt es nur im Kurzmodus. Umgestellt wird über `TOF_MID_DIST_MODE`, `TOF_MID_TIMING_MS`, `TOF_SIDE_DIST_MODE` und `TOF_SIDE_TIMING_MS` in `driverTof.h`.
 
 Alles lässt sich danach ändern. Sicher geht es so: **Messung stoppen, ändern, neu starten.** Für Modus, Timing Budget und Sichtfeld erledigt `driverTofStartSensor()` die Schritte nach dem Stopp in der richtigen Reihenfolge:
 

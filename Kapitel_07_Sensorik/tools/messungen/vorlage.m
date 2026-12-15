@@ -1,6 +1,10 @@
 % messungen/vorlage.m
 %
-% Messdaten EINES Sharp-IR-Sensors. Datei kopieren, umbenennen
+% Messdaten EINES Sharp-IR-Sensors - von Hand eingetragen.
+% Schneller: crazyCarSensoren.m mit MODUS = "kalibrieren" schreibt
+% diese Datei selbst.
+%
+% Von Hand: Datei kopieren, umbenennen
 % (z. B. IR1_hinten.m) und den Namen in polynomial_ES.m bei MESSUNG
 % eintragen.
 %

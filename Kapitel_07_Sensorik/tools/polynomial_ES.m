@@ -2,8 +2,9 @@
 %
 % Erzeugt die Lookup-Table fuer EINEN Sharp-IR-Sensor.
 %
-%   1. Messdatei fuer den Sensor in messungen/ anlegen
-%      (Vorlage: messungen/vorlage.m)
+%   1. Messdatei fuer den Sensor in messungen/ anlegen: mit
+%      crazyCarSensoren.m (MODUS = "kalibrieren") oder von Hand
+%      nach messungen/vorlage.m
 %   2. Unten bei MESSUNG den Dateinamen eintragen (ohne .m)
 %   3. Skript ausfuehren, Plot pruefen
 %   4. Das ausgegebene Array (Command Window oder <lutName>.txt)

@@ -101,7 +101,7 @@ Am Crazy Car gibt es zwei Typen:
 | Messbereich | 20 … 150 cm | 10 … 80 cm |
 | Ausgang im Messbereich | ca. 2,45 V (20 cm) … 0,4 V (150 cm) | ca. 2,3 V (10 cm) … 0,4 V (80 cm) |
 | Spitze unterhalb des Messbereichs | ca. 2,8 V bei 15 cm | ca. 3,1 V bei 6 cm |
-| neuer Wert alle | 38,3 ms ± 9,6 ms | 38,3 ms ± 9,6 ms |
+| neuer Wert alle | 38,3 ms ± 9,6 ms laut Datenblatt, am Crazy Car rund 23 Hz | wie links |
 | Einsatz | weit: vorne, hinten | nah: seitlich |
 
 Welcher Typ an welchem Kanal hängt, steht auf dem Sensor.
@@ -123,7 +123,7 @@ Beide Kennlinien haben dieselbe Form, und daraus folgt alles Weitere:
 - **Über der Referenz ist Schluss.** Was über 2,5 V liegt, wandelt der ADC zu 4095. Beim GP2Y0A21 ist das unter etwa 9 cm der Fall.
 - **Die Farbe spielt kaum eine Rolle.** Die Kurven für weißes (90 %) und graues Papier (18 %) liegen im Datenblatt fast übereinander.
 - **Jeder Sensor ist etwas anders.** Exemplarstreuung, Einbauhöhe, Neigung und ein Ausschnitt in der Karosserie verschieben die Kurve. Deshalb wird jeder Sensor in seiner Einbaulage kalibriert.
-- **Die Werte rauschen.** Ein neuer Messwert kommt nur alle rund 38 ms; dazwischen schwankt der Ausgang. Die DMA-ISR mittelt deshalb.
+- **Sensortakt und Abtasttakt sind verschieden.** Der Sensor selbst liefert nur rund 23-mal je Sekunde einen neuen Wert, der ADC tastet mit 120 Hz ab – jeder Sensorwert wird also etwa fünfmal gewandelt. Dazwischen rauscht der Ausgang; die DMA-ISR mittelt deshalb.
 
 ## Lookup-Table
 
@@ -143,14 +143,17 @@ Wer einen IR-Sensor umbaut oder genauer messen will, erzeugt seine Tabelle selbs
 
 | Datei | Inhalt |
 |---|---|
+| `tools/crazyCarSensoren.m` | Gegenstelle: nimmt die Rohwerte über UART auf und schreibt die Messdatei |
 | `tools/polynomial_ES.m` | Skript: Polynom anpassen, Plot, C-Array ausgeben |
 | `tools/messungen/vorlage.m` | Vorlage für die Messdaten **eines** Sensors |
 | `tools/messungen/GP2Y0A02_referenz.m` | Beispiel: Referenzmessung eines GP2Y0A02 |
 
 Je Sensor gibt es eine eigene Messdatei; das Skript bearbeitet immer genau einen Sensor.
 
-1. **Messen.** Sensor in seiner endgültigen Einbaulage, helles mattes Hindernis in festen Abständen davor, nur im Messbereich laut Datenblatt. Je Abstand `sensor_Data.ADCFiltered[kanal]` im Expressions-Fenster ablesen.
-2. **Messdatei anlegen.** `messungen/vorlage.m` kopieren, z. B. als `IR1_hinten.m`, und `sensorName`, `lutName`, `distanz_mm` und `rohwert` eintragen.
+1. **Messen.** Sensor in seiner endgültigen Einbaulage, helles mattes Hindernis in festen Abständen davor, nur im Messbereich laut Datenblatt.
+2. **Messdatei anlegen** – auf einem von zwei Wegen:
+   - **mit der Gegenstelle:** Das Auto schickt in `tele[]` die Rohwerte (`driverSensorsGetRaw()`). In `crazyCarSensoren.m` `MODUS = "kalibrieren"`, `KANAL`, `SENSOR`, `DATEI`, `LUT_NAME` und `DISTANZ_MM` setzen und starten. Das Skript fordert Abstand für Abstand dazu auf, das Hindernis zu stellen, mittelt je Abstand `MITTELN` Frames und schreibt `messungen/<DATEI>.m`.
+   - **von Hand:** je Abstand `sensor_Data.ADCFiltered[kanal]` im Expressions-Fenster ablesen, `messungen/vorlage.m` kopieren, z. B. als `IR1_hinten.m`, und `sensorName`, `lutName`, `distanz_mm` und `rohwert` eintragen.
 3. **Skript ausführen.** In `polynomial_ES.m` bei `MESSUNG` den Dateinamen eintragen, ausführen. Der Plot zeigt Messpunkte und Tabelle; im Command Window steht die größte Abweichung an den Messpunkten. Ist sie größer als einige Zentimeter, `POLY_ORDER` von 3 auf 4 erhöhen oder die Messpunkte prüfen.
 4. **Einfügen.** Das ausgegebene Array – im Command Window und in `<lutName>.txt` – in `driverSensorsLUT.c` einfügen, in `driverSensorsLUT.h` mit `extern` bekannt machen und in `irLut[]` dem Kanal zuweisen.
 

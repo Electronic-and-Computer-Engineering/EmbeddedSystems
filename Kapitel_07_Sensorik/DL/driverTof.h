@@ -26,13 +26,13 @@
 
 // Mitte: nach vorne weit schauen, enges Sichtfeld -> kein Boden, keine Aufhaengung
 #define TOF_MID_DIST_MODE       2
-#define TOF_MID_TIMING_MS       33
+#define TOF_MID_TIMING_MS       20      // kuerzestes im Langmodus, ca. 50 Hz
 #define TOF_MID_ROI_X           4
 #define TOF_MID_ROI_Y           4
 
 // Links / rechts: Wand ist nah -> Kurzmodus, dafuer schneller
 #define TOF_SIDE_DIST_MODE      1
-#define TOF_SIDE_TIMING_MS      20
+#define TOF_SIDE_TIMING_MS      15      // nur im Kurzmodus moeglich, ca. 66 Hz
 #define TOF_SIDE_ROI_X          10
 #define TOF_SIDE_ROI_Y          10
 
