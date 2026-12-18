@@ -88,7 +88,7 @@ Die Übung vermittelt praxisnah:
 <summary><strong>8–9: FreeRTOS und Fahralgorithmus</strong></summary>
 
 ### 8. [FreeRTOS und Scheduling](Kapitel_08_FreeRTOS/)
-**Markdown Soon available**
+
 - Gesamte bisherige Testsuite fertigstellen
 - FreeRTOS einbinden, Task-Pipeline Fetch → Process → Decide
 - Task-Timing und Latenz über die Telemetrie verifizieren
