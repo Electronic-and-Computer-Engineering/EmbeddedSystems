@@ -38,9 +38,6 @@ Messen, Fahren, Senden und Bedienen laufen ab jetzt als eigene Tasks, jeder in s
 
 > **Einheit 6 oder 7 läuft noch nicht?** Setzen Sie FreeRTOS trotzdem auf, im [Minimalaufbau](#minimalaufbau). Aufgabe 1 bis 3 gehen damit; Aufgabe 4 braucht Einheit 6, Aufgabe 5 braucht Einheit 7.
 
-**Video**
- - folgt
-
 ### Durchzuführende Aufgaben
 - [[AUFGABE] FreeRTOS einbinden](#aufgabe-freertos-einbinden)
 - [[AUFGABE] Main und Tasks übernehmen](#aufgabe-main-und-tasks-übernehmen)
