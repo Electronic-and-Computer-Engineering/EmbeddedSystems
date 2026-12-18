@@ -1,0 +1,298 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<text pos="95.0 790" stroke="black" type="label" halign="center" valign="center">\texttt{fetch}</text>
+<text pos="95.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 3</text>
+<path stroke="lightgray" pen="normal">
+95.0 760 m
+95.0 319.99999999999994 l
+</path>
+<text pos="155.0 790" stroke="black" type="label" halign="center" valign="center">\texttt{drive}</text>
+<text pos="155.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 3</text>
+<path stroke="lightgray" pen="normal">
+155.0 760 m
+155.0 319.99999999999994 l
+</path>
+<text pos="215.0 790" stroke="black" type="label" halign="center" valign="center">\texttt{start}</text>
+<text pos="215.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 4</text>
+<path stroke="lightgray" pen="normal">
+215.0 760 m
+215.0 319.99999999999994 l
+</path>
+<text pos="275.0 790" stroke="black" type="label" halign="center" valign="center">\texttt{recv}</text>
+<text pos="275.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 2</text>
+<path stroke="lightgray" pen="normal">
+275.0 760 m
+275.0 319.99999999999994 l
+</path>
+<text pos="335.0 790" stroke="black" type="label" halign="center" valign="center">\texttt{send}</text>
+<text pos="335.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 1</text>
+<path stroke="lightgray" pen="normal">
+335.0 760 m
+335.0 319.99999999999994 l
+</path>
+<text pos="395.0 790" stroke="black" type="label" halign="center" valign="center">Idle</text>
+<text pos="395.0 776" stroke="darkgray" type="label" halign="center" valign="center" size="small">Prio 0</text>
+<path stroke="lightgray" pen="normal">
+395.0 760 m
+395.0 319.99999999999994 l
+</path>
+<path stroke="black" pen="normal" arrow="normal/normal">
+50 760 m
+50 302.4 l
+</path>
+<path stroke="black" pen="normal">
+46 760.0 m
+54 760.0 l
+</path>
+<text pos="42 760.0" stroke="black" type="label" halign="right" valign="center" size="small">0</text>
+<path stroke="black" pen="normal">
+46 685.2 m
+54 685.2 l
+</path>
+<text pos="42 685.2" stroke="black" type="label" halign="right" valign="center" size="small">17</text>
+<path stroke="black" pen="normal">
+46 610.4 m
+54 610.4 l
+</path>
+<text pos="42 610.4" stroke="black" type="label" halign="right" valign="center" size="small">34</text>
+<path stroke="black" pen="normal">
+46 535.6 m
+54 535.6 l
+</path>
+<text pos="42 535.6" stroke="black" type="label" halign="right" valign="center" size="small">51</text>
+<path stroke="black" pen="normal">
+46 460.79999999999995 m
+54 460.79999999999995 l
+</path>
+<text pos="42 460.79999999999995" stroke="black" type="label" halign="right" valign="center" size="small">68</text>
+<path stroke="black" pen="normal">
+46 385.99999999999994 m
+54 385.99999999999994 l
+</path>
+<text pos="42 385.99999999999994" stroke="black" type="label" halign="right" valign="center" size="small">85</text>
+<path stroke="black" pen="normal">
+46 319.99999999999994 m
+54 319.99999999999994 l
+</path>
+<text pos="42 319.99999999999994" stroke="black" type="label" halign="right" valign="center" size="small">100</text>
+<text pos="42 302.4" stroke="black" type="label" halign="right" valign="center" size="small">ms</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 760.0 m
+116 760.0 l
+116 751.2 l
+74 751.2 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 685.2 m
+116 685.2 l
+116 676.4 l
+74 676.4 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 610.4 m
+116 610.4 l
+116 601.6 l
+74 601.6 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 535.6 m
+116 535.6 l
+116 526.8 l
+74 526.8 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 460.79999999999995 m
+116 460.79999999999995 l
+116 452.0 l
+74 452.0 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+74 385.99999999999994 m
+116 385.99999999999994 l
+116 377.2 l
+74 377.2 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+134 751.2 m
+176 751.2 l
+176 685.2 l
+134 685.2 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+134 676.4 m
+176 676.4 l
+176 610.4 l
+134 610.4 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+134 601.6 m
+176 601.6 l
+176 557.6 l
+134 557.6 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+194 557.6 m
+236 557.6 l
+236 554.0799999999999 l
+194 554.0799999999999 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+254 554.0799999999999 m
+296 554.0799999999999 l
+296 550.56 l
+254 550.56 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+314 550.56 m
+356 550.56 l
+356 543.52 l
+314 543.52 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+254 481.03999999999996 m
+296 481.03999999999996 l
+296 478.4 l
+254 478.4 l
+h
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="normal">
+254 393.03999999999996 m
+296 393.03999999999996 l
+296 390.4 l
+254 390.4 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 543.52 m
+402 543.52 l
+402 535.6 l
+388 535.6 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 526.8 m
+402 526.8 l
+402 481.03999999999996 l
+388 481.03999999999996 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 478.4 m
+402 478.4 l
+402 460.79999999999995 l
+388 460.79999999999995 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 452.0 m
+402 452.0 l
+402 393.03999999999996 l
+388 393.03999999999996 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 390.4 m
+402 390.4 l
+402 385.99999999999994 l
+388 385.99999999999994 l
+h
+</path>
+<path stroke="black" fill="lightgray" pen="normal">
+388 377.2 m
+402 377.2 l
+402 319.99999999999994 l
+388 319.99999999999994 l
+h
+</path>
+<path stroke="black" pen="normal" arrow="normal/normal">
+184 560.6800000000001 m
+192 560.6800000000001 l
+</path>
+<text pos="182 560.6800000000001" stroke="darkgray" type="label" halign="right" valign="center" size="small">Stopptaste</text>
+<text pos="275 663.2" stroke="darkgray" type="label" halign="center" valign="center" size="small">kommt</text>
+<text pos="275 650.0" stroke="darkgray" type="label" halign="center" valign="center" size="small">nicht</text>
+<text pos="275 636.8" stroke="darkgray" type="label" halign="center" valign="center" size="small">dran</text>
+<text pos="335 663.2" stroke="darkgray" type="label" halign="center" valign="center" size="small">kommt</text>
+<text pos="335 650.0" stroke="darkgray" type="label" halign="center" valign="center" size="small">nicht</text>
+<text pos="335 636.8" stroke="darkgray" type="label" halign="center" valign="center" size="small">dran</text>
+<text pos="230 267.19999999999993" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{driveControl()} braucht 20 ms, gemessen wird alle 17 ms</text>
+<text pos="230 240.79999999999995" stroke="darkgray" type="label" halign="center" valign="center" size="small">ab der Stopptaste ist \texttt{drive} angehalten</text>
+</page>
+</ipe>

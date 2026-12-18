@@ -1,0 +1,159 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<text pos="210 830" stroke="black" type="label" halign="center" valign="center" size="Large">\texttt{startStopTask}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+12 800 m
+180 800 l
+180 776 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+25 732 m
+335 732 l
+335 776 l
+25 776 l
+h
+</path>
+<text pos="180.0 764" stroke="black" type="label" halign="center" valign="center">\texttt{xQueueReceive(buttonQueue, \&button, portMAX\_DELAY)}</text>
+<text pos="180.0 741" stroke="darkgray" type="label" halign="center" valign="center" size="small">schl\"aft, bis eine Taste kommt</text>
+<text pos="340 790" stroke="darkgray" type="label" halign="left" valign="center" size="small">TODO 4</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+180 732 m
+180 704 l
+</path>
+<path stroke="black" fill="white" pen="heavier">
+180 704 m
+250 676 l
+180 648 l
+110 676 l
+h
+</path>
+<text pos="180 676" stroke="black" type="label" halign="center" valign="center" size="small">Starttaste?</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+250 676 m
+290 676 l
+</path>
+<text pos="258 684" stroke="darkgray" type="label" halign="left" valign="center" size="small">ja</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+290 656 m
+400 656 l
+400 696 l
+290 696 l
+h
+</path>
+<text pos="345.0 676.0" stroke="black" type="label" halign="center" valign="center">\texttt{alDriveStart()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+180 648 m
+180 616 l
+</path>
+<text pos="186 632" stroke="darkgray" type="label" halign="left" valign="center" size="small">nein</text>
+<path stroke="black" fill="white" pen="heavier">
+180 616 m
+250 588 l
+180 560 l
+110 588 l
+h
+</path>
+<text pos="180 588" stroke="black" type="label" halign="center" valign="center" size="small">Stopptaste?</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+250 588 m
+290 588 l
+</path>
+<text pos="258 596" stroke="darkgray" type="label" halign="left" valign="center" size="small">ja</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+290 568 m
+400 568 l
+400 608 l
+290 608 l
+h
+</path>
+<text pos="345.0 588.0" stroke="black" type="label" halign="center" valign="center">\texttt{alDriveStop()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+180 560 m
+180 520 l
+</path>
+<text pos="186 540" stroke="darkgray" type="label" halign="left" valign="center" size="small">nein</text>
+<path stroke="black" pen="heavier">
+400 676 m
+414 676 l
+414 520 l
+345 520 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+345 568 m
+345 520 l
+180 520 l
+</path>
+<path stroke="black" pen="heavier">
+180 520 m
+180 500 l
+12 500 l
+12 800 l
+</path>
+<text pos="18 650" stroke="darkgray" type="label" halign="left" valign="center" size="small">\texttt{for (;;)}</text>
+</page>
+</ipe>
