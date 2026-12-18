@@ -87,7 +87,7 @@ Die Übung vermittelt praxisnah:
 <details>
 <summary><strong>8–9: FreeRTOS und Fahralgorithmus</strong></summary>
 
-### 8. [FreeRTOS und Scheduling](misc/cUSoon.md)
+### 8. [FreeRTOS und Scheduling](Kapitel_08_FreeRTOS/)
 **Markdown Soon available**
 - Gesamte bisherige Testsuite fertigstellen
 - FreeRTOS einbinden, Task-Pipeline Fetch → Process → Decide
