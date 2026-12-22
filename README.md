@@ -94,8 +94,8 @@ Die Übung vermittelt praxisnah:
 - Task-Timing und Latenz über die Telemetrie verifizieren
 - Neue Testkategorie: Ablauf- und Scheduling-Tests
 
-### 9. [Fahralgorithmus](misc/cUSoon.md)
-**Markdown Soon available**
+### 9. [Fahralgorithmus](Kapitel_09_Fahralgorithmus/README.md)
+
 - Zustandsautomat: Links / Mitte / Rechts
 - Regler für Lenkung und Geschwindigkeit
 - Host-Tests mit bereitgestelltem Mocking, Verifikation im CrazyCar-Simulator
