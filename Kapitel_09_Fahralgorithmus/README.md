@@ -25,7 +25,7 @@ Was für jeden Algorithmus gilt:
 - **Kein Funkmodul** am Auto – es fährt allein.
 - **Beide Richtungen:** im und gegen den Uhrzeigersinn. Behandeln Sie links und rechts gleich, statt eine Seite fest einzubauen.
 
-Wie das Turnier abläuft, erklären wir im Labor.
+Wie das Turnier abläuft, erklären wir im Labor. Das vollständige Reglement mit Rennablauf und Wertungen: ➡ **[Reglement und Rennablauf](Reglement.md)** (Original als [PDF](Reglement-und-Rennablauf_2025.pdf))
 
 ---
 
