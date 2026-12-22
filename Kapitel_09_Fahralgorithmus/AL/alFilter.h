@@ -14,7 +14,7 @@
 #define FILT_COUNT   3
 
 int  alFilterMedian3(unsigned char ch, int meas);   // Median der letzten drei Werte
-int  alFilterLowpass(unsigned char ch, int meas);   // Tiefpass 1. Ordnung, FILT_X100
+int  alFilterLowpass(unsigned char ch, int meas);   // Tiefpass 1. Ordnung, FILT_X10
 void alFilterReset(void);                           // alle Speicher auf "unbelegt"
 
 #endif /* AL_ALFILTER_H_ */

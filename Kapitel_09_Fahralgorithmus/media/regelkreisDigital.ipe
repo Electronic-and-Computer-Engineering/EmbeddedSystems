@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="darkgray" pen="normal" dash="dashed">
+80 596 m
+320 596 l
+320 772 l
+80 772 l
+h
+</path>
+<path stroke="black" fill="white" pen="normal">
+120 790 m
+280 790 l
+280 822 l
+120 822 l
+h
+</path>
+<text pos="200.0 810" stroke="black" type="label" halign="center" valign="center">Sollwert $w$</text>
+<text pos="200.0 799" stroke="darkgray" type="label" halign="center" valign="center" size="small">z.\,B. 430 mm zur Wand</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 790 m
+200 766 l
+</path>
+<path stroke="black" fill="white" pen="heavier">
+12 0 0 12 200 754 e
+</path>
+<text pos="200 754" stroke="black" type="label" halign="center" valign="center" size="small">$-$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 742 m
+200 718 l
+</path>
+<text pos="208 730" stroke="darkgray" type="label" halign="left" valign="center" size="small">Fehler $e[k] = w - y[k]$</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 674 m
+300 674 l
+300 718 l
+100 718 l
+h
+</path>
+<text pos="200.0 706" stroke="black" type="label" halign="center" valign="center">Regler</text>
+<text pos="200.0 683" stroke="darkgray" type="label" halign="center" valign="center" size="small">$u[k]$ aus $e[k]$ und $e[k-1]$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 674 m
+200 650 l
+</path>
+<text pos="208 662" stroke="darkgray" type="label" halign="left" valign="center" size="small">Stellwert $u[k]$</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 606 m
+300 606 l
+300 650 l
+100 650 l
+h
+</path>
+<text pos="200.0 638" stroke="black" type="label" halign="center" valign="center">PWM ausgeben</text>
+<text pos="200.0 615" stroke="darkgray" type="label" halign="center" valign="center" size="small">Timer, h\"alt den Wert bis $k+1$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 606 m
+200 582 l
+</path>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 538 m
+300 538 l
+300 582 l
+100 582 l
+h
+</path>
+<text pos="200.0 570" stroke="black" type="label" halign="center" valign="center">Servo, Motor</text>
+<text pos="200.0 547" stroke="darkgray" type="label" halign="center" valign="center" size="small">Stellglied</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 538 m
+200 514 l
+</path>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 470 m
+300 470 l
+300 514 l
+100 514 l
+h
+</path>
+<text pos="200.0 502" stroke="black" type="label" halign="center" valign="center">Fahrzeug</text>
+<text pos="200.0 479" stroke="darkgray" type="label" halign="center" valign="center" size="small">Regelstrecke</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 470 m
+200 446 l
+</path>
+<text pos="208 458" stroke="darkgray" type="label" halign="left" valign="center" size="small">Abstand $y(t)$</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 402 m
+300 402 l
+300 446 l
+100 446 l
+h
+</path>
+<text pos="200.0 434" stroke="black" type="label" halign="center" valign="center">Sensor</text>
+<text pos="200.0 411" stroke="darkgray" type="label" halign="center" valign="center" size="small">ToF, IR</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 402 m
+200 378 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 334 m
+300 334 l
+300 378 l
+100 378 l
+h
+</path>
+<text pos="200.0 366" stroke="black" type="label" halign="center" valign="center">Abtasten</text>
+<text pos="200.0 343" stroke="darkgray" type="label" halign="center" valign="center" size="small">alle $T$ = 17 ms ein Wert</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+100 356 m
+40 356 l
+40 754 l
+188 754 l
+</path>
+<text pos="46 560" stroke="darkgray" type="label" halign="left" valign="center" size="small">Istwert $y[k]$</text>
+<text pos="328 760" stroke="darkgray" type="label" halign="left" valign="center" size="small">Software,</text>
+<text pos="328 746" stroke="darkgray" type="label" halign="left" valign="center" size="small">einmal je $T$</text>
+<text pos="328 732" stroke="darkgray" type="label" halign="left" valign="center" size="small">$[k]$: $k$-te Messung</text>
+<text pos="328 500" stroke="darkgray" type="label" halign="left" valign="center" size="small">l\"auft dauernd,</text>
+<text pos="328 486" stroke="darkgray" type="label" halign="left" valign="center" size="small">$(t)$: Zeit</text>
+</page>
+</ipe>

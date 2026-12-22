@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+130 770 m
+270 770 l
+270 806 l
+130 806 l
+h
+</path>
+<text pos="200.0 788.0" stroke="black" type="label" halign="center" valign="center">GERADE</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+130 640 m
+270 640 l
+270 676 l
+130 676 l
+h
+</path>
+<text pos="200.0 658.0" stroke="black" type="label" halign="center" valign="center">INNENKURVE</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+170 770 m
+170 676 l
+</path>
+<text pos="162 723" stroke="darkgray" type="label" halign="right" valign="center" size="small">vorne $&lt;$ 1100</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+230 676 m
+230 770 l
+</path>
+<text pos="238 723" stroke="darkgray" type="label" halign="left" valign="center" size="small">vorne $&gt;$ 1250</text>
+<text pos="238 709" stroke="darkgray" type="label" halign="left" valign="center" size="small">nie, wenn das Auto</text>
+<text pos="238 695" stroke="darkgray" type="label" halign="left" valign="center" size="small">an der Wand steht</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+130 510 m
+270 510 l
+270 546 l
+130 546 l
+h
+</path>
+<text pos="200.0 528.0" stroke="black" type="label" halign="center" valign="center">R\"UCKW\"ARTS</text>
+<path stroke="black" pen="fat" arrow="normal/normal">
+200 640 m
+200 546 l
+</path>
+<text pos="208 600" stroke="black" type="label" halign="left" valign="center">steht 0,8 s trotz Gas</text>
+<path stroke="black" pen="fat" arrow="normal/normal">
+270 528 m
+340 528 l
+340 788 l
+270 788 l
+</path>
+<text pos="348 658" stroke="black" type="label" halign="left" valign="center">nach 0,7 s</text>
+<text pos="348 644" stroke="darkgray" type="label" halign="left" valign="center" size="small">(Zeit, nicht Sensor)</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+160 400 m
+240 400 l
+240 440 l
+160 440 l
+h
+</path>
+<text pos="200 420" stroke="black" type="label" halign="center" valign="center">Auto</text>
+<path stroke="black" fill="black" pen="normal">
+240 380 m
+252 380 l
+252 460 l
+240 460 l
+h
+</path>
+<text pos="200 372" stroke="darkgray" type="label" halign="center" valign="top" size="small">vorne 80 mm, Tempo 0</text>
+<text pos="200 476" stroke="black" type="label" halign="center" valign="center">ohne den fetten Weg: Deadlock</text>
+</page>
+</ipe>

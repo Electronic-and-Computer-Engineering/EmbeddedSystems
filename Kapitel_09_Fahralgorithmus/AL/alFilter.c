@@ -33,7 +33,7 @@ int alFilterMedian3(unsigned char ch, int meas)
 
 int alFilterLowpass(unsigned char ch, int meas)
 {
-    long diff;
+    int diff;
 
     if (!lpValid[ch]) {                             // erster Wert: direkt uebernehmen
         lpValid[ch] = 1;
@@ -41,8 +41,8 @@ int alFilterLowpass(unsigned char ch, int meas)
         return meas;
     }
 
-    diff = (long)meas - lpState[ch];                // bis +-1500
-    lpState[ch] += (int)(diff * FILT_X100 / 100);   // Produkt bis 150000: braucht long
+    diff = meas - lpState[ch];                      // bis +-1500
+    lpState[ch] += diff * FILT_X10 / 10;            // bis 15000: passt in int
     return lpState[ch];
 }
 

@@ -12,11 +12,21 @@ Tipps für einen eigenen Fahralgorithmus. Jeder Abschnitt steht für sich. Die C
   - [Drei Situationen](#drei-situationen)
   - [Der Zustandsautomat](#der-zustandsautomat)
   - [Hysterese](#hysterese)
+  - [Wann lohnen sich Zustände?](#wann-lohnen-sich-zustände)
   - [Welche Wand? Der Start](#welche-wand-der-start)
   - [Festfahren und Befreien](#festfahren-und-befreien)
+  - [Deadlock](#deadlock)
+- [Streckenelemente](#streckenelemente)
+  - [Geradeaus fahren](#geradeaus-fahren)
+  - [90°-Kurve](#90-kurve)
+  - [Enge 180°-Kehre](#enge-180-kehre)
+  - [180° mit abgeschrägten Banden](#180-mit-abgeschrägten-banden)
 - [Lenken](#lenken)
+  - [Der Regelkreis](#der-regelkreis)
+  - [Digital geregelt](#digital-geregelt)
   - [Filter](#filter)
   - [PD-Regler](#pd-regler)
+  - [Braucht die Lenkung einen I-Anteil?](#braucht-die-lenkung-einen-i-anteil)
   - [Innenkurve und Gegenwand](#innenkurve-und-gegenwand)
 - [Gas geben](#gas-geben)
   - [Gas nach Platz vorne](#gas-nach-platz-vorne)
@@ -43,24 +53,29 @@ Der MSP430 hat keine Gleitkomma-Einheit. Jedes `float` rechnet eine Bibliothek i
 
 Was am PC richtig rechnet, kann am MSP430 überlaufen – ohne Fehlermeldung.
 
-**2. Kommazahlen als Hundertstel.** `KP_X100` = 25 bedeutet 0,25. Gerechnet wird mit 25, am Ende wird durch 100 geteilt. Wo Hundertstel zu grob sind, Tausendstel: `KD_X1000`.
+**2. Kommazahlen hochskalieren.** `KP_X100` = 25 bedeutet 0,25. Gerechnet wird mit 25, am Ende wird durch 100 geteilt. Wo Zehntel reichen, Zehntel: `KD_X10`, `FILT_X10`.
 
 **3. Erst multiplizieren, dann teilen.** Ganzzahlige Division schneidet ab: `25 / 100` ist 0. Deshalb `KP_X100 * err / 100` und nie `KP_X100 / 100 * err`. Kleine Werte verschwinden trotzdem: Bei 3 mm Fehler ist `25 * 3 / 100` = 0. Das ist eine kleine Totzone, auf der Strecke spürt man sie nicht.
 
-**4. Produkte in `long`.** Der Tiefpass im Simulator, `filter.c`:
+**4. Jedes Produkt nachrechnen.** Der Tiefpass im Simulator, `filter.c`:
 
 ```c
 *state += FILT_X100 * (meas - *state) / 100;
 ```
 
-Am PC richtig. Am MSP430 wird bei einem Sprung von 0 auf 1500 mm das Produkt 80 · 1500 = 120000 – das passt nicht in 16 Bit. Der Tiefpass im Beispiel, `alFilter.c`, rechnet deshalb in `long`:
+Am PC richtig. Am MSP430 wird bei einem Sprung von 0 auf 1500 mm das Produkt 80 · 1500 = 120000 – das passt nicht in 16 Bit. Das Beispiel kommt ohne `long` aus, indem es die Zahlen klein hält:
 
-```c
-diff = (long)meas - lpState[ch];                // bis +-1500
-lpState[ch] += (int)(diff * FILT_X100 / 100);   // Produkt bis 150000: braucht long
-```
+- **Gröber skalieren.** Zehntel statt Hundertstel: 8 · 1500 = 12000 passt.
 
-Es reicht, **einen** Faktor vor der Multiplikation auf `long` zu bringen – der Rest wird mitgezogen. `(long)(a * b)` ist dagegen zu spät: Da ist der Überlauf schon passiert.
+  ```c
+  diff = meas - lpState[ch];                      // bis +-1500
+  lpState[ch] += diff * FILT_X10 / 10;            // bis 15000: passt in int
+  ```
+
+- **Begrenzen.** Der Regelfehler wird auf ±`ERR_MAX` = 300 mm abgeschnitten, bevor er multipliziert wird: 25 · 300 = 7500.
+- **In größerer Einheit rechnen.** Wo Millimeter nicht nötig sind, Zentimeter: Beim Gas sind es dann 50 · 80 = 4000 statt 50 · 800 = 40000.
+
+`long` hätte 32 Bit und würde auch gehen, ist am MSP430 aber langsamer. Wer es braucht: **einen** Faktor vor der Multiplikation umwandeln, `(long)a * b`. `(long)(a * b)` ist zu spät – da ist der Überlauf schon passiert.
 
 **5. Zähler begrenzen.** `stateMs` zählt die Zeit im aktuellen Zustand. Ohne Grenze wäre es nach 32,8 s übergelaufen und negativ:
 
@@ -137,8 +152,8 @@ Vom Wandfolger in CrazyCarSim unterscheidet sich das Beispiel in drei Punkten. W
 | im Simulator | im Beispiel | warum |
 |---|---|---|
 | Kurven über ein Merker-Flag in `control_steer()` | ein Zustandsautomat mit fünf Zuständen | jeder Zustand ist sichtbar, in der Telemetrie und im Code |
-| Zeiten in Zyklen, D-Anteil je Zyklus | Zeiten in ms, D-Anteil je mm/s | das Fahrzeug rechnet alle 17 ms, der Simulator alle 40 ms |
-| `int` mit 32 Bit | Produkte in `long` | am MSP430 hat `int` nur 16 Bit ➡ [Rechnen ohne float](#rechnen-ohne-float) |
+| Zeiten in Zyklen | Zeiten in ms, `KD_X10` je Takt einmal für 17 und einmal für 40 ms | das Fahrzeug rechnet alle 17 ms, der Simulator alle 40 ms |
+| `int` mit 32 Bit | jedes Produkt passt in 16 Bit | am MSP430 hat `int` nur 16 Bit ➡ [Rechnen ohne float](#rechnen-ohne-float) |
 
 ↩ Zurück zu den [Tipps im Überblick](README.md#tipps-im-überblick)
 
@@ -219,7 +234,23 @@ Drei Regeln, die sich bewährt haben:
 - **Immer über eine Funktion wechseln.** `setState()` setzt auch `stateMs` zurück. Wer `state` direkt zuweist, vergisst das irgendwann.
 - **Reihenfolge ist Priorität.** Ist die Wand weg **und** vorne eng, ist die Außenkurve wichtiger: Zur Wand zurück muss das Auto in jedem Fall.
 
+### Wann lohnen sich Zustände?
+
+Ein Zustand beschreibt, was das Auto gerade tut. Ein Übergang ist eine Bedingung auf Messwerte oder auf die Zeit. Wie viele Zustände sinnvoll sind, entscheidet das Verhalten, nicht die Zahl der Messbereiche:
+
+| eigener Zustand, wenn … | besser kein Zustand, wenn … |
+|---|---|
+| das Verhalten grundsätzlich anders ist: in der Kurve voll lenken, auf der Geraden regeln | sich nur ein Wert ändert: Gas nach Platz vorne ist eine Formel |
+| eine Situation länger dauert als eine Messung | jeder Messbereich einen Zustand bekommt – dann springt er |
+| etwas nach Zeit abläuft: Start, Rückwärts | es mehr als fünf, sechs werden – dann wird es unübersichtlich |
+
+So wenig Zustände wie möglich, so viele wie nötig. Das Beispiel kommt mit fünf aus.
+
 ### Hysterese
+
+<p align="center">
+  <img src="./media/hysterese.png" alt="Hysterese: verrauschter Abstand zur Wand über der Zeit; Wechsel zur Außenkurve erst über SIDE_LOST 760 mm, zurück zur Geraden erst unter SIDE_FOUND 650 mm, dazwischen bleibt der Zustand" width="420">
+</p>
 
 Ein Übergang mit nur einer Schwelle, etwa „Wand weg ab 700 mm“: Steht der Messwert bei 700 ± 20 mm, springt der Zustand bei jedem Rauschen zwischen GERADE und AUSSENKURVE – und die Lenkung zwischen Regeln und vollem Einschlag.
 
@@ -251,7 +282,7 @@ case ST_START:                                          // langsam geradeaus, Se
     break;
 ```
 
-Damit fährt derselbe Code in beiden Richtungen. `detectSum` ist ein `long`: 24 Zyklen zu je bis zu ±800 mm passen noch in `int`, ab etwa 700 ms `DETECT_MS` nicht mehr.
+Damit fährt derselbe Code in beiden Richtungen. `detectSum` ist ein `int`: 24 Zyklen zu je bis zu ±800 mm sind höchstens 19200. Wer `DETECT_MS` über 700 ms erhöht, muss nachrechnen.
 
 `side` ist danach +1 (rechte Wand) oder -1 (linke). Jede Lenkung wird mit `side` multipliziert – so gibt es nur einen Regler für beide Seiten:
 
@@ -277,26 +308,110 @@ cmd.steer    = (left > right) ? 100 : -100;
 
 Dafür braucht der Algorithmus die Geschwindigkeit aus Einheit 4. Liefert `s.speed` immer 0, hält er das Auto für festgefahren und fährt alle 0,8 s rückwärts.
 
+### Deadlock
+
+<p align="center">
+  <img src="./media/deadlock.png" alt="Deadlock: INNENKURVE wechselt erst bei vorne über 1250 mm zurück zu GERADE; steht das Auto mit der Nase an der Wand, passiert das nie. Ausweg: steht es 0,8 s trotz Gas, RÜCKWÄRTS, nach 0,7 s zurück zu GERADE" width="380">
+</p>
+
+Ein Deadlock heißt: Das System wartet auf etwas, das nie eintritt. Im Zustandsautomaten passiert das, wenn ein Zustand nur über einen Sensorwert verlassen werden kann, den die Lage nicht mehr hergibt. Steht das Auto mit der Nase an der Wand, wartet INNENKURVE auf „vorne frei“ – für immer.
+
+Deshalb braucht jeder Zustand einen Ausweg, der nicht nur vom Sensor abhängt: ein Zeitlimit oder eine Festfahr-Erkennung wie oben. `ST_REVERSE` endet bewusst nach Zeit, nicht nach einem Messwert.
+
+Dasselbe gibt es bei FreeRTOS (Einheit 8): Warten zwei Tasks gegenseitig auf eine Ressource, die der andere hält, steht beides. Abhilfe dort: Wartezeiten begrenzen statt `portMAX_DELAY` und Ressourcen immer in derselben Reihenfolge nehmen.
+
+Für jeden Zustand lohnt die Frage: Wie komme ich hier sicher wieder raus?
+
+↩ Zurück zu den [Tipps im Überblick](README.md#tipps-im-überblick)
+
+---
+
+## Streckenelemente
+
+Die Bilder in diesem Abschnitt stammen aus dem Simulator, auf eigenen Streckenstücken mit 70 cm Spurbreite. Das Beispiel folgt der rechten Wand. Oben sehen Sie das Auto an drei Stellen mit seinen Sensorstrahlen, unten die drei Abstände über den Weg. Die Spur und der Hintergrund unten sind nach Zustand gefärbt.
+
+### Geradeaus fahren
+
+<p align="center">
+  <img src="./media/szGerade.png" alt="Simulator, Gerade: das Auto startet schräg und zu nah an der rechten Wand; der rechte Abstand steigt von 380 auf 430 mm und bleibt dort, vorne bleibt der Sensor am Anschlag" width="480">
+</p>
+
+Auf der Geraden ist vorne frei, der Frontsensor steht am Anschlag, die gefolgte Wand ist im Sollabstand. Geregelt wird nur auf diesen Seitenabstand – das hält auch die Richtung. Der schräge Sensor hilft dabei: Dreht das Auto zur Wand, sinkt sein Wert sofort, noch bevor sich der Abstand ändert, und der Regler reagiert früh. Im Bild startet das Auto schräg und zu nah und fährt nach etwa einem Meter ruhig im Sollabstand.
+
+### 90°-Kurve
+
+<p align="center">
+  <img src="./media/szKurve90.png" alt="Simulator, 90-Grad-Kurve nach links: (1) vorne fällt der Abstand, (2) der linke Sensor verliert die Innenwand und springt auf 800 mm, INNENKURVE, (3) vorne wieder frei, GERADE" width="480">
+</p>
+
+1. **Vorne wird es eng.** Die Stirnwand kommt näher, unter `FRONT_TURN` beginnt die INNENKURVE.
+2. **Innen wird es weit.** Der Sensor zur Kurveninnenseite verliert die Wand und steht am Anschlag. Gelenkt wird zur weiten Seite.
+3. **Vorne wieder frei.** Über `FRONT_CLEAR` ist die Kurve vorbei.
+
+Vorne eng und eine Seite weit: Das ist eine Kurve.
+
+### Enge 180°-Kehre
+
+<p align="center">
+  <img src="./media/szKehre.png" alt="Simulator, 180-Grad-Kehre um das Ende einer Trennwand: vorne fällt der Abstand zweimal, links bleibt der Sensor lange am Anschlag, die Innenkurve dauert etwa doppelt so lang wie bei 90 Grad" width="480">
+</p>
+
+Eine Kehre beginnt wie eine 90°-Kurve – am Anfang sind beide nicht zu unterscheiden. Nach 90° wird vorne aber nicht frei: Die nächste Wand ist nur eine Spurbreite entfernt, der Abstand fällt ein zweites Mal. Innen bleibt es lange weit, die Lenkung steht am Anschlag.
+
+Der Zustandsautomat muss das nicht wissen: Er bleibt in der INNENKURVE, bis vorne frei ist – das passt für 90° und 180°. Wer trotzdem unterscheiden will, etwa um die Strecke zu lernen, misst die Zeit im Zustand (`stateMs`) oder den Drehwinkel mit dem Gyroskop.
+
+### 180° mit abgeschrägten Banden
+
+<p align="center">
+  <img src="./media/szSchraeg.png" alt="Simulator, 180-Grad-Kurve mit zwei abgeschrägten Ecken: der rechte Abstand bleibt fast gleich, vorne fällt der Abstand nur einmal und sanfter" width="480">
+</p>
+
+Die Schrägen machen aus zwei Ecken einen Bogen. Der schräge Seitensensor trifft eine 45°-Schräge senkrecht – sein Wert bleibt fast gleich, und der Wandfolger fährt der Schräge einfach nach. Vorne fällt der Abstand sanfter, die Lenkung bleibt ruhiger als in der Kehre.
+
+Am Fahrzeug gibt es einen Haken, den der Simulator nicht zeigt: Der Frontsensor trifft die Schräge unter 45°. ToF- und IR-Sensoren messen bei so schrägem Auftreffen oft zu weit oder gar nichts. Ein plötzlicher Sprung vorne nach oben, mitten in der Kurve, ist dann kein freier Weg. ➡ [Was der Algorithmus sieht](#was-der-algorithmus-sieht)
+
 ↩ Zurück zu den [Tipps im Überblick](README.md#tipps-im-überblick)
 
 ---
 
 ## Lenken
 
+### Der Regelkreis
+
+<p align="center">
+  <img src="./media/regelkette.png" alt="Regelkreis als Blockdiagramm: Sollwert w minus Messwert y_M ergibt die Regelabweichung e; Regler, Stellgröße u, Stellglied Servo, Strecke Fahrzeug mit Störgröße z, Regelgröße y; Messglied ToF schräg zurück zum Vergleich" width="560">
+</p>
+
+Regeln heißt: Istwert messen, mit dem Sollwert vergleichen, nachstellen – immer wieder. Beim Wandfolger ist die Regelgröße der Abstand zur Wand, die Stellgröße die Lenkung. Störgrößen sind alles, was den Abstand ändert, ohne dass der Regler es will: eine Kurve, ein schiefer Start, eine Bodenwelle.
+
+Steuern dagegen hat keine Rückführung: etwa „in der Kurve 0,5 s voll links“. Jede Störung bleibt dann einfach stehen.
+
+Im Code steht der Fehler umgekehrt, `wall - WALL_TARGET`: positiv heißt zu weit weg. Welche Lenkrichtung daraus wird, entscheidet `side`.
+
+### Digital geregelt
+
+<p align="center">
+  <img src="./media/regelkreisDigital.png" alt="Digitaler Regelkreis: Sollwert, Vergleich und Regler laufen in Software einmal je Takt T; die PWM hält den Stellwert bis zum nächsten Takt; Servo, Fahrzeug und Sensor laufen dauernd; abgetastet wird alle 17 ms" width="380">
+</p>
+
+Am Mikrocontroller wird nur alle `T` gemessen und gerechnet, alle 17 ms. Dazwischen hält der Timer den letzten Stellwert. Das funktioniert, solange `T` kurz ist gegen die Bewegung: Bei 1,2 m/s fährt das Auto in 17 ms rund 2 cm.
+
+Der Takt muss **gleichmäßig** sein. Der D-Anteil rechnet mit der Änderung je Takt – läuft der Regler einmal nach 17 und einmal nach 34 ms, sieht er doppelt so viel Änderung. Im Beispiel sorgt der `driveTask` aus Einheit 8 für den festen Takt.
+
 ### Filter
 
 Jeder Abstand läuft im Beispiel durch einen Tiefpass erster Ordnung:
 
 ```c
-diff = (long)meas - lpState[ch];
-lpState[ch] += (int)(diff * FILT_X100 / 100);
+diff = meas - lpState[ch];
+lpState[ch] += diff * FILT_X10 / 10;
 ```
 
-Jeder Schritt geht `FILT_X100` Prozent des Wegs zum neuen Messwert. Bei 80 % sind nach einem Sprung nach zwei Schritten 96 % erreicht, nach 34 ms. Kleiner heißt glatter, aber träger – und ein träger Sensor heißt: Die Kurve wird später erkannt.
+Jeder Schritt geht `FILT_X10` Zehntel des Wegs zum neuen Messwert. Bei 8 Zehnteln sind nach einem Sprung nach zwei Schritten 96 % erreicht, nach 34 ms. Stärker gefiltert, zum Beispiel ein Viertel je Schritt, wäre `lp = lp + (meas - lp) / 4;`. Kleiner heißt glatter, aber träger – und ein träger Sensor heißt: Die Kurve wird später erkannt.
 
 | Filter | im Beispiel | gut gegen | kostet |
 |---|---|---|---|
-| Tiefpass 1. Ordnung | `alFilterLowpass()` | Rauschen | einen Speicher, wenig Verzögerung bei großem `FILT_X100` |
+| Tiefpass 1. Ordnung | `alFilterLowpass()` | Rauschen | einen Speicher, wenig Verzögerung bei großem `FILT_X10` |
 | Median aus drei | `alFilterMedian3()` | einzelne Ausreißer | einen Zyklus Verzögerung |
 | gleitender Mittelwert | – | Rauschen | N Speicher, N/2 Zyklen Verzögerung |
 
@@ -317,36 +432,52 @@ Fehler ist, wie viel der Seitensensor mehr misst als `WALL_TARGET`. Positiv hei�
 ```c
 static int pd(int err)
 {
-    long p, d;
+    int p, d;
 
-    err = clamp(err, -ERR_MAX, ERR_MAX);
-    p   = (long)KP_X100 * err / 100;
-    d   = (long)(err - errPrev) * 1000 / ALGO_PERIOD_MS;    // Aenderung in mm/s
-    d   = (long)KD_X1000 * d / 1000;
+    err = clamp(err, -ERR_MAX, ERR_MAX);                // begrenzen haelt die Produkte klein
+    p   = KP_X100 * err / 100;                          // 25 * 300 = 7500
+    d   = KD_X10 * (err - errPrev) / 10;                // Aenderung je Takt, 5 * 600 = 3000
     errPrev = err;
-    return (int)(p + d);
+    return p + d;
 }
 ```
 
 | Anteil | rechnet | Beispiel mit den Startwerten |
 |---|---|---|
 | P | Prozent Lenkung je mm Fehler | 100 mm zu weit weg: 25 % nach rechts |
-| D | Prozent Lenkung je mm/s Annäherung | 5 mm näher in 17 ms = 294 mm/s: 2 % dagegen |
+| D | Prozent Lenkung je mm Annäherung in einem Takt | 4 mm näher in 17 ms: 5 · 4 / 10 = 2 % dagegen |
 
 Der P-Anteil allein lenkt erst zurück, wenn das Auto schon zu weit draußen ist – und noch, wenn es schon wieder auf die Wand zufährt. Es pendelt. Der D-Anteil sieht, **wie schnell** sich der Abstand ändert, und bremst die Bewegung, bevor der Sollwert überschritten ist.
 
 <p align="center">
-  <img src="./media/simPD.png" alt="Simulator: nur P-Anteil mit KP 0,50 pendelt und berührt die Wand 30-mal in 25 s; mit D-Anteil keine Berührung" width="420">
+  <img src="./media/simPD.png" alt="Simulator: nur P-Anteil mit KP 0,40 pendelt und berührt die Wand 14-mal in 25 s; mit D-Anteil KD 0,2 keine Berührung" width="420">
 </p>
 
-Den D-Anteil rechnet `pd()` in mm/s, nicht in mm je Zyklus. Damit bleibt `KD_X1000` gleich, ob der Algorithmus alle 17 ms oder alle 40 ms läuft. Im Simulator-Code steht `KD_X100` = 20 je Zyklus; das sind bei 40 ms dieselben 8/1000 je mm/s.
+Weil der D-Anteil die Änderung **je Takt** nimmt, hängt `KD_X10` vom Takt ab. In `alParams.h` stehen deshalb zwei Werte: 2 für den Simulator mit 40 ms, 5 für das Fahrzeug mit 17 ms. Gleich stark sind beide, wenn `KD_X10 · ALGO_PERIOD_MS` gleich bleibt: 2 · 40 ≈ 5 · 17. Ändern Sie den Takt, stimmen Sie `KD_X10` neu ab.
 
 Zwei Sonderfälle:
 
 - **Begrenzung.** `ERR_MAX` schneidet große Fehler ab. Sonst würde ein Sprung von 430 auf 800 mm als riesige Geschwindigkeit in den D-Anteil gehen.
 - **`errPrev` nach der Außenkurve.** In `ST_CURVE_OUT` wird `errPrev` auf `ERR_MAX` gesetzt. Kommt die Wand zurück, sieht der D-Anteil einen fallenden Fehler und bremst das Einlenken, statt einen Sprung zu machen.
 
-**Kein I-Anteil.** Ein I-Anteil würde eine bleibende Abweichung zum Sollwert wegregeln. Beim Wandfolgen ist die egal – ob das Auto 290 oder 310 mm von der Wand fährt, spielt keine Rolle. In jeder Kurve würde sich der I-Anteil dagegen aufladen und danach in die falsche Richtung lenken.
+### Braucht die Lenkung einen I-Anteil?
+
+<p align="center">
+  <img src="./media/lenkungIntegriert.png" alt="Lenkung als Kette: Regler, Servo, Lenkwinkel; das Fahrzeug dreht sich, die Fahrtrichtung ist das Integral des Lenkwinkels; das Fahrzeug fährt, der Abstand ist das Integral der Fahrtrichtung; zwei Integratoren stecken schon in der Strecke" width="400">
+</p>
+
+Ein I-Anteil beseitigt eine bleibende Abweichung zum Sollwert. Die gibt es beim Lenken nicht, denn die Strecke integriert schon selbst – sogar zweimal:
+
+- Ein Lenkwinkel ändert die **Fahrtrichtung**, solange er ansteht. Die Richtung ist das Integral des Lenkwinkels.
+- Eine schräge Fahrtrichtung ändert den **Abstand**, solange das Auto fährt. Der Abstand ist das Integral der Richtung.
+
+Das Servo stellt dazu noch mit Verzögerung nach. Ein I-Anteil wäre der dritte Integrator: Das Auto schwingt über, und in jeder Kurve lädt er sich auf und lenkt danach in die falsche Richtung.
+
+<p align="center">
+  <img src="./media/simIAnteil.png" alt="Simulator: Abstand zur Wand auf einer Geraden nach schrägem Start; PD erreicht 430 mm und bleibt dort, PID schwingt mehrmals über" width="420">
+</p>
+
+PD reicht für die Lenkung. Ein I-Anteil lohnt sich eher beim Tempo: Der Motor integriert nicht, dort bleibt ohne I eine Abweichung. ➡ [Weitere Ideen](#weitere-ideen)
 
 ### Innenkurve und Gegenwand
 
@@ -356,11 +487,11 @@ In der Innenkurve reicht der Regler allein nicht: Er sieht die Wand vorne nicht.
 case ST_CURVE_IN:                                       // Wand voraus: von der Wand weg
     s = side * pd(wall - WALL_TARGET);
     if (front < FRONT_TURN)
-        s -= side * (int)((long)KF_X100 * (FRONT_TURN - front) / 100);
+        s -= side * (KF_X100 * ((FRONT_TURN - front) / 10) / 10);   // in cm: 28 * 110
     break;
 ```
 
-Bei 600 mm vorne sind das 28 · 500 / 100 = 140 % – nach der Begrenzung voller Einschlag. So lenkt das Auto früh und zuerst sanft ein. Das ist eine **Vorsteuerung**: Sie wartet nicht, bis ein Fehler da ist.
+Gerechnet wird in cm, damit das Produkt klein bleibt. Bei 600 mm vorne sind das 28 · 50 / 10 = 140 % – nach der Begrenzung voller Einschlag. So lenkt das Auto früh und zuerst sanft ein. Das ist eine **Vorsteuerung**: Sie wartet nicht, bis ein Fehler da ist.
 
 Kommt die Gegenwand näher als `OPP_MIN`, drückt `KO_X100` das Auto zur gefolgten Wand zurück. Das passiert in engen Stellen und kurz nach einer Außenkurve.
 
@@ -373,7 +504,7 @@ Kommt die Gegenwand näher als `OPP_MIN`, drückt `KO_X100` das Auto zur gefolgt
 ### Gas nach Platz vorne
 
 <p align="center">
-  <img src="./media/simGas.png" alt="Simulator: Geschwindigkeit über eine Runde, mit festem Gas 15,0 s, mit Gas nach Platz vorne 12,6 s" width="420">
+  <img src="./media/simGas.png" alt="Simulator: Geschwindigkeit über eine Runde, mit festem Gas 14,8 s, mit Gas nach Platz vorne 12,4 s" width="420">
 </p>
 
 Ist vorne viel frei, fährt das Auto schnell. Vor einer Kurve wird es langsamer, bevor es lenken muss. Im Simulator spart das allein über zwei Sekunden pro Runde.
@@ -386,12 +517,12 @@ Gesucht ist eine Gerade: bei `FRONT_SLOW` das Gas `THR_MIN`, bei `FRONT_FAST` da
 | (35 − 15) · (800 − 400) / (1200 − 400) | 20 · 400 / 800 = 10 |
 | `THR_MIN` + 10 | 25 |
 
-Erst multiplizieren, dann teilen. Und das Produkt prüfen: Mit den Werten für den Simulator sind es (85 − 35) · 800 = 40000 – mehr als `int` am MSP430 fasst. Der Wandfolger im Simulator rechnet das in `control_throttle()` mit `int`; am PC geht das, am Fahrzeug nach dem Abstimmen vielleicht nicht mehr. Im Beispiel:
+Erst multiplizieren, dann teilen. Und das Produkt prüfen: Mit den Werten für den Simulator sind es (85 − 35) · 800 = 40000 – mehr als `int` am MSP430 fasst. Der Wandfolger im Simulator rechnet das in `control_throttle()` in mm; am PC geht das, am Fahrzeug nach dem Abstimmen vielleicht nicht mehr. Das Beispiel rechnet den Platz vorne in cm, dann sind es höchstens 50 · 80 = 4000:
 
 ```c
-t = THR_MIN + (int)((long)(THR_MAX - THR_MIN) *
-                    clamp(front - FRONT_SLOW, 0, FRONT_FAST - FRONT_SLOW) /
-                    (FRONT_FAST - FRONT_SLOW));
+t = THR_MIN + (THR_MAX - THR_MIN) *
+              (clamp(front - FRONT_SLOW, 0, FRONT_FAST - FRONT_SLOW) / 10) /
+              ((FRONT_FAST - FRONT_SLOW) / 10);
 ```
 
 `clamp()` sorgt dafür, dass außerhalb von `FRONT_SLOW` bis `FRONT_FAST` nicht weitergerechnet wird – sonst kommt bei 200 mm vorne ein Gas unter `THR_MIN` heraus.
@@ -440,11 +571,11 @@ Die Stellschrauben hängen voneinander ab. Abgestimmt wird von innen nach außen
 |---|---|---|
 | 1 | `THR_MIN`, `THR_OUT`, `THR_REVERSE` | Auto fährt gerade noch an |
 | 2 | `WALL_TARGET` | Wert des Seitensensors im gewünschten Abstand, am PC abgelesen |
-| 3 | `KP_X100`, dann `KD_X1000` | Auto fährt ruhig an der Wand entlang |
+| 3 | `KP_X100`, dann `KD_X10` | Auto fährt ruhig an der Wand entlang |
 | 4 | `FRONT_TURN`, `SIDE_LOST`, `KF_X100` | Zustand wechselt an jeder Kurve zur richtigen Zeit |
 | 5 | `THR_MAX`, `FRONT_FAST`, `DRIVE_SPEED_DEFAULT` | Rundenzeit |
 
-Für Schritt 3 hat sich bewährt: `KD_X1000` auf 0, `KP_X100` erhöhen, bis das Auto um den Sollabstand pendelt, dann halbieren. Danach `KD_X1000` erhöhen, bis das Pendeln verschwindet. Wird die Lenkung zappelig, wieder etwas zurück.
+Für Schritt 3 hat sich bewährt: `KD_X10` auf 0, `KP_X100` erhöhen, bis das Auto um den Sollabstand pendelt, dann halbieren. Danach `KD_X10` erhöhen, bis das Pendeln verschwindet. Wird die Lenkung zappelig, wieder etwas zurück.
 
 Nach Schritt 5 kommen Sie oft zu Schritt 3 und 4 zurück: Schneller heißt, der Regler muss ruhiger und die Kurve früher erkannt werden. Schreiben Sie sich nach jeder guten Runde die Werte auf.
 
@@ -456,8 +587,8 @@ Nach Schritt 5 kommen Sie oft zu Schritt 3 und 4 zurück: Schneller heißt, der 
 
 | Was passiert | wahrscheinlich | Stellschraube |
 |---|---|---|
-| Auto pendelt auf der Geraden um den Sollabstand | P zu groß, D zu klein | `KP_X100` kleiner, `KD_X1000` größer |
-| Lenkung zappelt, Servo brummt | D zu groß oder Sensor rauscht | `KD_X1000` kleiner, `FILT_X100` kleiner |
+| Auto pendelt auf der Geraden um den Sollabstand | P zu groß, D zu klein | `KP_X100` kleiner, `KD_X10` größer |
+| Lenkung zappelt, Servo brummt | D zu groß oder Sensor rauscht | `KD_X10` kleiner, `FILT_X10` kleiner |
 | Auto driftet langsam zur Wand oder weg | `WALL_TARGET` passt nicht zum Sensor | neu ablesen |
 | lenkt in die falsche Richtung | Seiten vertauscht oder Vorzeichen der Lenkung | `alInputFromSensors()` prüfen, Lenkrichtung aus Einheit 4 |
 | fährt in Innenkurven an die Wand | zu spät erkannt oder zu schnell | `FRONT_TURN` größer, `KF_X100` größer, `FRONT_FAST` größer |
@@ -502,10 +633,10 @@ Läuft eine Idee im Simulator, prüfen Sie jeden neuen Rechenschritt auf 16 Bit,
 Wenn die Runden laufen, gibt es viel Raum für eigene Ideen. Einige Richtungen:
 
 - **Geschwindigkeit regeln statt steuern.** Bisher gibt der Algorithmus Gas vor, nicht Geschwindigkeit. Mit `in.speed` lässt sich das Gas so nachführen, dass eine Sollgeschwindigkeit erreicht wird: ein PI-Regler, Sollwert aus dem Platz vorne. Den I-Anteil dabei begrenzen und bei STOPP zurücksetzen.
-- **Akkuspannung ausgleichen.** Gas mal Nennspannung durch aktuelle Spannung: `t = (long)t * 7400 / s.uBatMv` – dann fährt das Auto mit vollem und halbvollem Akku gleich. `uBatMv` dafür mit in `AlInput` aufnehmen.
+- **Akkuspannung ausgleichen.** Gas mal Nennspannung durch aktuelle Spannung, in Zehntelvolt gerechnet: `t = t * 74 / (in.uBatMv / 100)` – dann fährt das Auto mit vollem und halbvollem Akku gleich. `uBatMv` dafür mit in `AlInput` aufnehmen.
 - **Mindestdauer je Zustand.** Zurück auf GERADE erst nach zum Beispiel 100 ms in der Kurve. `stateMs` zählt schon mit.
 - **Strecke lernen.** Die Kurven einer Runde kommen immer in derselben Reihenfolge. Wer mitzählt, kann ab der zweiten Runde vor bekannten Kurven früher bremsen und auf bekannten Geraden mehr Gas geben.
-- **Weitere Sensoren.** Die IR-Sensoren aus Einheit 7 zusätzlich gegen Ausreißer der ToF-Sensoren, ein Gyroskop für den Kurvenwinkel.
+- **Weitere Sensoren.** Die IR-Sensoren aus Einheit 7 zusätzlich gegen Ausreißer der ToF-Sensoren, etwa an schrägen Banden. Ein Gyroskop für den Kurvenwinkel: 90° oder 180°.
 - **Zwei Wände auf der Geraden.** Sind beide Wände nah, die Mitte halten; sonst der Wand folgen. Das braucht einen weiteren Zustand.
 
 ↩ Zurück zu den [Tipps im Überblick](README.md#tipps-im-überblick)

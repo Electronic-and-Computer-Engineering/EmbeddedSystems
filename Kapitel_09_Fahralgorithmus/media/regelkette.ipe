@@ -1,0 +1,170 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+40 640 m
+98 640 l
+</path>
+<text pos="60 650" stroke="black" type="label" halign="center" valign="bottom">$w$</text>
+<path stroke="black" fill="white" pen="heavier">
+12 0 0 12 110 640 e
+</path>
+<text pos="110 640" stroke="black" type="label" halign="center" valign="center" size="small">$-$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+122 640 m
+160 640 l
+</path>
+<text pos="141 650" stroke="black" type="label" halign="center" valign="bottom">$e$</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+160 616 m
+260 616 l
+260 664 l
+160 664 l
+h
+</path>
+<text pos="210.0 652" stroke="black" type="label" halign="center" valign="center">Regler</text>
+<text pos="210.0 625" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{pd()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+260 640 m
+300 640 l
+</path>
+<text pos="280 650" stroke="black" type="label" halign="center" valign="bottom">$u$</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+300 616 m
+400 616 l
+400 664 l
+300 664 l
+h
+</path>
+<text pos="350.0 652" stroke="black" type="label" halign="center" valign="center">Stellglied</text>
+<text pos="350.0 625" stroke="darkgray" type="label" halign="center" valign="center" size="small">Servo</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+400 640 m
+440 640 l
+</path>
+<path stroke="black" fill="lightgray" pen="heavier">
+440 616 m
+540 616 l
+540 664 l
+440 664 l
+h
+</path>
+<text pos="490.0 652" stroke="black" type="label" halign="center" valign="center">Strecke</text>
+<text pos="490.0 625" stroke="darkgray" type="label" halign="center" valign="center" size="small">Fahrzeug</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+490 710 m
+490 664 l
+</path>
+<text pos="498 698" stroke="black" type="label" halign="left" valign="center">$z$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+540 640 m
+610 640 l
+</path>
+<text pos="590 650" stroke="black" type="label" halign="center" valign="bottom">$y$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+570 640 m
+570 560 l
+400 560 l
+</path>
+<path stroke="black" fill="black" pen="normal">
+1.8 0 0 1.8 570 640 e
+</path>
+<path stroke="black" fill="lightgray" pen="heavier">
+300 536 m
+400 536 l
+400 584 l
+300 584 l
+h
+</path>
+<text pos="350.0 572" stroke="black" type="label" halign="center" valign="center">Messglied</text>
+<text pos="350.0 545" stroke="darkgray" type="label" halign="center" valign="center" size="small">ToF schr\"ag</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+300 560 m
+110 560 l
+110 628 l
+</path>
+<text pos="118 590" stroke="black" type="label" halign="left" valign="center">$y_M$</text>
+<text pos="60 500" stroke="black" type="label" halign="left" valign="center">$w$</text>
+<text pos="100 500" stroke="black" type="label" halign="left" valign="center">Sollwert</text>
+<text pos="230 500" stroke="darkgray" type="label" halign="left" valign="center">430 mm zur Wand</text>
+<text pos="60 480" stroke="black" type="label" halign="left" valign="center">$e$</text>
+<text pos="100 480" stroke="black" type="label" halign="left" valign="center">Regelabweichung</text>
+<text pos="230 480" stroke="darkgray" type="label" halign="left" valign="center">$w - y_M$</text>
+<text pos="60 460" stroke="black" type="label" halign="left" valign="center">$u$</text>
+<text pos="100 460" stroke="black" type="label" halign="left" valign="center">Stellgr\"o\ss{}e</text>
+<text pos="230 460" stroke="darkgray" type="label" halign="left" valign="center">Lenkung in Prozent</text>
+<text pos="60 440" stroke="black" type="label" halign="left" valign="center">$y$</text>
+<text pos="100 440" stroke="black" type="label" halign="left" valign="center">Regelgr\"o\ss{}e</text>
+<text pos="230 440" stroke="darkgray" type="label" halign="left" valign="center">Abstand zur Wand</text>
+<text pos="60 420" stroke="black" type="label" halign="left" valign="center">$y_M$</text>
+<text pos="100 420" stroke="black" type="label" halign="left" valign="center">Messwert</text>
+<text pos="230 420" stroke="darkgray" type="label" halign="left" valign="center">was der Sensor davon sieht</text>
+<text pos="60 400" stroke="black" type="label" halign="left" valign="center">$z$</text>
+<text pos="100 400" stroke="black" type="label" halign="left" valign="center">St\"orgr\"o\ss{}e</text>
+<text pos="230 400" stroke="darkgray" type="label" halign="left" valign="center">Kurve, schiefer Start, Bodenwelle, Akku</text>
+</page>
+</ipe>

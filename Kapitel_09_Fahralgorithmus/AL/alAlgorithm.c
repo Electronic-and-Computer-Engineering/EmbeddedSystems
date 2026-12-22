@@ -7,7 +7,8 @@
  *  Das Fahrzeug folgt einer Wand in festem Abstand. Ein Zustandsautomat
  *  erkennt Innen- und Aussenkurven, ein PD-Regler lenkt.
  *  Ablauf je Messung: begrenzen und filtern -> Zustand -> Lenkung -> Gas.
- *  Nur Ganzzahl-Rechnung, keine Hardware, kein FreeRTOS.
+ *  Laeuft im driveTask (Einheit 8). Nur Ganzzahl-Rechnung, ruft selbst
+ *  keine Treiber- oder FreeRTOS-Funktionen auf.
  */
 
 #include "alAlgorithm.h"
@@ -16,7 +17,7 @@
 // ##### Zustand des Algorithmus - alles, was alAlgorithmReset() zuruecksetzt #####
 static unsigned char state   = ST_START;
 static signed char   side    = 0;       // +1 rechter Wand folgen, -1 linker
-static long  detectSum = 0;             // Start: Summe (rechts - links)
+static int   detectSum = 0;             // Start: Summe (rechts - links), hoechstens 24 * 800
 static int   stateMs   = 0;             // Zeit im aktuellen Zustand
 static int   errPrev   = 0;             // Regelfehler des letzten Schritts (D-Anteil)
 static int   stuckMs   = 0;
@@ -46,14 +47,13 @@ static void setState(unsigned char s)
 // PD-Regler: Fehler in mm, Ergebnis in Prozent Lenkung
 static int pd(int err)
 {
-    long p, d;
+    int p, d;
 
-    err = clamp(err, -ERR_MAX, ERR_MAX);
-    p   = (long)KP_X100 * err / 100;
-    d   = (long)(err - errPrev) * 1000 / ALGO_PERIOD_MS;    // Aenderung in mm/s
-    d   = (long)KD_X1000 * d / 1000;
+    err = clamp(err, -ERR_MAX, ERR_MAX);                // begrenzen haelt die Produkte klein
+    p   = KP_X100 * err / 100;                          // 25 * 300 = 7500
+    d   = KD_X10 * (err - errPrev) / 10;                // Aenderung je Takt, 5 * 600 = 3000
     errPrev = err;
-    return (int)(p + d);
+    return p + d;
 }
 
 
@@ -99,7 +99,7 @@ static int steer(int wall, int opp, int front)
     case ST_CURVE_IN:                                       // Wand voraus: von der Wand weg
         s = side * pd(wall - WALL_TARGET);
         if (front < FRONT_TURN)
-            s -= side * (int)((long)KF_X100 * (FRONT_TURN - front) / 100);
+            s -= side * (KF_X100 * ((FRONT_TURN - front) / 10) / 10);   // in cm: 28 * 110
         break;
 
     case ST_CURVE_OUT:                                      // Wand weg: voll zur Wand
@@ -112,7 +112,7 @@ static int steer(int wall, int opp, int front)
     }
 
     if (opp < OPP_MIN)                                      // Gegenwand zu nah: wegdruecken
-        s += side * (int)((long)KO_X100 * (OPP_MIN - opp) / 100);
+        s += side * (KO_X100 * (OPP_MIN - opp) / 100);              // 35 * 320 = 11200
 
     return clamp(s, -100, 100);
 }
@@ -125,12 +125,13 @@ static int throttle(int front, int s, signed char thrMax)
     int t;
 
     // Platz vorne: zwischen FRONT_SLOW und FRONT_FAST von THR_MIN auf THR_MAX
-    t = THR_MIN + (int)((long)(THR_MAX - THR_MIN) *
-                        clamp(front - FRONT_SLOW, 0, FRONT_FAST - FRONT_SLOW) /
-                        (FRONT_FAST - FRONT_SLOW));
+    // in cm gerechnet, damit das Produkt in int passt: 50 * 80 = 4000
+    t = THR_MIN + (THR_MAX - THR_MIN) *
+                  (clamp(front - FRONT_SLOW, 0, FRONT_FAST - FRONT_SLOW) / 10) /
+                  ((FRONT_FAST - FRONT_SLOW) / 10);
 
     // je mehr Lenkung, desto weniger Gas
-    t -= (int)((long)STEER_SLOW_X100 * absInt(s) / 100);
+    t -= STEER_SLOW_X100 * absInt(s) / 100;
     t = clamp(t, THR_MIN, THR_MAX);
 
     // Aussenkurve: langsam, damit das Servo rechtzeitig einlenkt

@@ -3,7 +3,8 @@
  *
  *  Einheit 9 - alle Stellschrauben des Fahralgorithmus an einer Stelle.
  *  Abstaende in mm, Zeiten in ms, Lenkung und Gas in Prozent (-100 .. 100).
- *  Faktoren mit _X100 sind Hundertstel: KP_X100 = 25 heisst 0,25.
+ *  Faktoren mit _X100 sind Hundertstel: KP_X100 = 25 heisst 0,25,
+ *  _X10 sind Zehntel. Alles bleibt int: kein float, kein long.
  *
  *  Die Werte fuer das Fahrzeug sind Startwerte - abstimmen auf der Strecke.
  *  Mit SIMULATOR uebersetzt (CrazyCarSim) gelten die Werte im #ifdef-Zweig.
@@ -18,14 +19,16 @@
 // ##### Takt und Sensorbereich #####
 #ifdef SIMULATOR
 #define ALGO_PERIOD_MS      40      // CrazyCarSim rechnet mit 25 Hz
+#define KD_X10               2      // D-Anteil: Prozent Lenkung je mm Aenderung pro Takt
 #else
 #define ALGO_PERIOD_MS      17      // FETCH_PERIOD_MS aus Einheit 7
+#define KD_X10               5      // gleich stark wie im Simulator: 2 * 40 / 17
 #endif
 #define FRONT_MAX         1500      // weiter sieht der Frontsensor nicht (wird begrenzt)
 #define SIDE_MAX           800      // weiter sehen die Seitensensoren nicht
 
 // ##### Filter #####
-#define FILT_X100           80      // Tiefpass: 100 = ungefiltert, kleiner = glatter, aber traeger
+#define FILT_X10             8      // Tiefpass: 10 = ungefiltert, kleiner = glatter, aber traeger
 
 // ##### Start: welcher Wand folgen? #####
 #define FOLLOW_SIDE          0      // 0 = am Start erkennen, +1 = rechte Wand, -1 = linke Wand
@@ -41,7 +44,7 @@
 // ##### Lenkung #####
 #define WALL_TARGET        430      // Sollwert des Sensors zur gefolgten Wand
 #define KP_X100             25      // P-Anteil: Prozent Lenkung je mm Abweichung
-#define KD_X1000             8      // D-Anteil: Prozent Lenkung je mm/s Aenderung
+                                    // KD_X10 haengt vom Takt ab, steht deshalb oben
 #define ERR_MAX            300      // Regelfehler begrenzen (mm)
 #define KF_X100             28      // Innenkurve: Prozent Lenkung je mm, die die Wand voraus zu nah ist
 #define OPP_MIN            320      // Gegenwand naeher als das: wegdruecken

@@ -2,8 +2,9 @@
  * alAlgorithm.h
  *
  *  Einheit 9 - Fahralgorithmus.
- *  alAlgorithmStep() kennt weder Hardware noch FreeRTOS: dieselbe Datei
- *  laeuft am Fahrzeug (ueber driveControl() in alDrive.c) und in CrazyCarSim.
+ *  alAlgorithmStep() laeuft am Fahrzeug im driveTask (Einheit 8, ueber
+ *  driveControl() in alDrive.c). Es ruft selbst keine Treiber- oder
+ *  FreeRTOS-Funktionen auf - deshalb laeuft dieselbe Datei auch in CrazyCarSim.
  */
 
 #ifndef AL_ALALGORITHM_H_

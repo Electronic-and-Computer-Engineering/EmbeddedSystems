@@ -4,6 +4,7 @@
 Ab dieser Einheit fahren Sie selbst. Wie Ihr Algorithmus aussieht, entscheiden Sie. Dieses Kapitel ist eine Sammlung von Tipps und ein vollständiges Beispiel – nichts davon ist Pflicht, nichts davon wird abgeprüft.
 
 ## Inhalt
+- [Das Reglement in Kürze](#das-reglement-in-kürze)
 - [Das Beispiel: ein Wandfolger](#das-beispiel-ein-wandfolger)
 - [Der Ablauf je Messung](#der-ablauf-je-messung)
 - [Tipps im Überblick](#tipps-im-überblick)
@@ -16,13 +17,25 @@ Ab dieser Einheit fahren Sie selbst. Wie Ihr Algorithmus aussieht, entscheiden S
 
 ---
 
+## Das Reglement in Kürze
+
+Was für jeden Algorithmus gilt:
+
+- **Immer mit Karosserie fahren.**
+- **Kein Funkmodul** am Auto – es fährt allein.
+- **Beide Richtungen:** im und gegen den Uhrzeigersinn. Behandeln Sie links und rechts gleich, statt eine Seite fest einzubauen.
+
+Wie das Turnier abläuft, erklären wir im Labor.
+
+---
+
 ## Das Beispiel: ein Wandfolger
 
 <p align="center">
-  <img src="./media/simRunde.png" alt="Simulator: eine Runde gegen den Uhrzeigersinn, die Spur farbig nach Zustand: Gerade, Innenkurve, Außenkurve; 12,5 s, keine Berührung" width="380">
+  <img src="./media/simRunde.png" alt="Simulator: eine Runde gegen den Uhrzeigersinn, die Spur farbig nach Zustand: Gerade, Innenkurve, Außenkurve; 12,7 s, keine Berührung" width="380">
 </p>
 
-Als Beispiel liegt ein vollständiger Algorithmus bei: der Wandfolger, den Sie aus CrazyCarSim kennen, umgebaut zu einem Zustandsautomaten und auf 16 Bit umgerechnet. Im Simulator fährt er Runden in rund 12,5 s ohne Berührung, in beide Richtungen.
+Als Beispiel liegt ein vollständiger Algorithmus bei: der Wandfolger, den Sie aus CrazyCarSim kennen, umgebaut zu einem Zustandsautomaten und auf 16 Bit umgerechnet. Im Simulator fährt er Runden in knapp 13 s ohne Berührung, in beide Richtungen.
 
 Sie können ihn übernehmen und abstimmen, einzelne Ideen herausnehmen oder etwas ganz anderes bauen. Die Werte in `alParams.h` sind Startwerte – auf Ihrem Fahrzeug und Ihrer Strecke müssen Sie sie anpassen.
 
@@ -34,7 +47,7 @@ Sie können ihn übernehmen und abstimmen, einzelne Ideen herausnehmen oder etwa
 | `AL/alParams.h` | `AL/` | alle Stellschrauben |
 | `tools/crazyCarSim/algo.c` | **nicht** ins Projekt | Adapter für CrazyCarSim |
 
-`alAlgorithm.c` kennt weder Treiber noch FreeRTOS. Dieselbe Datei läuft deshalb unverändert auch im Simulator. ➡ [Fahrzeug und Simulator](Fahralgorithmus.md#fahrzeug-und-simulator)
+`alAlgorithm.c` läuft im `driveTask` aus Einheit 8, ruft selbst aber weder Treiber- noch FreeRTOS-Funktionen auf. Dieselbe Datei läuft deshalb unverändert auch im Simulator. ➡ [Fahrzeug und Simulator](Fahralgorithmus.md#fahrzeug-und-simulator)
 
 ---
 
@@ -60,12 +73,13 @@ Alle Tipps stehen im Unterkapitel ➡ **[Fahralgorithmus am MSP430](Fahralgorith
 
 | Thema | worum es geht |
 |---|---|
-| ➡ [Rechnen ohne float](Fahralgorithmus.md#rechnen-ohne-float) | `int` hat 16 Bit, Hundertstel statt Kommazahlen, Produkte in `long` |
+| ➡ [Rechnen ohne float](Fahralgorithmus.md#rechnen-ohne-float) | `int` hat 16 Bit, Kommazahlen hochskalieren, Produkte klein halten |
 | ➡ [Was der Algorithmus sieht](Fahralgorithmus.md#was-der-algorithmus-sieht) | Sensorgeometrie, Messbereich, ungültige Messwerte |
 | ➡ [Fahrzeug und Simulator](Fahralgorithmus.md#fahrzeug-und-simulator) | eine Funktion für beide, was sich unterscheidet |
 | ➡ [Mitte halten oder Wand folgen?](Fahralgorithmus.md#mitte-halten-oder-wand-folgen) | warum die Mitte in Kurven scheitert |
-| ➡ [Kurven erkennen](Fahralgorithmus.md#kurven-erkennen) | Zustandsautomat, Hysterese, Start, Festfahren |
-| ➡ [Lenken](Fahralgorithmus.md#lenken) | Filter, PD-Regler, Vorsteuerung in der Innenkurve |
+| ➡ [Kurven erkennen](Fahralgorithmus.md#kurven-erkennen) | Zustandsautomat, wann sich Zustände lohnen, Hysterese, Start, Festfahren, Deadlock |
+| ➡ [Streckenelemente](Fahralgorithmus.md#streckenelemente) | Gerade, 90°-Kurve, enge 180°-Kehre, abgeschrägte Banden – woran man sie erkennt |
+| ➡ [Lenken](Fahralgorithmus.md#lenken) | Regelkreis, digital regeln, Filter, PD-Regler, warum kein I-Anteil, Innenkurve |
 | ➡ [Gas geben](Fahralgorithmus.md#gas-geben) | Gas nach Platz vorne, Kurven, linear in Ganzzahl |
 | ➡ [Telemetrie lesen](Fahralgorithmus.md#telemetrie-lesen) | was eine Aufzeichnung zeigt und was nicht |
 | ➡ [Abstimmen](Fahralgorithmus.md#abstimmen) | Reihenfolge, Fehlerbilder |
