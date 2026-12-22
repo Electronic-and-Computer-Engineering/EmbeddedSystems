@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" fill="lightgray" pen="heavier">
+20 760 m
+190 760 l
+190 800 l
+20 800 l
+h
+</path>
+<text pos="105.0 788" stroke="black" type="label" halign="center" valign="center">Fahrzeug</text>
+<text pos="105.0 769" stroke="darkgray" type="label" halign="center" valign="center" size="small">ToF, Servo, Motor</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+210 760 m
+380 760 l
+380 800 l
+210 800 l
+h
+</path>
+<text pos="295.0 788" stroke="black" type="label" halign="center" valign="center">CrazyCarSim</text>
+<text pos="295.0 769" stroke="darkgray" type="label" halign="center" valign="center" size="small">MATLAB, 25 Hz</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+105 760 m
+105 736 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+295 760 m
+295 736 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+20 672 m
+190 672 l
+190 736 l
+20 736 l
+h
+</path>
+<text pos="105 722" stroke="black" type="label" halign="center" valign="center">\texttt{driveControl()}</text>
+<text pos="105 702" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{alDrive.c}</text>
+<text pos="105 686" stroke="darkgray" type="label" halign="center" valign="center" size="small">Treiber aus Einheit 4, 7</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+210 672 m
+380 672 l
+380 736 l
+210 736 l
+h
+</path>
+<text pos="295 722" stroke="black" type="label" halign="center" valign="center">\texttt{cc\_algorithm()}</text>
+<text pos="295 702" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{algo.c} (Adapter)</text>
+<text pos="295 686" stroke="darkgray" type="label" halign="center" valign="center" size="small">Vorzeichen, Ticks $\rightarrow$ mm/s</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+105 672 m
+105 640 l
+170 640 l
+170 620 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+295 672 m
+295 640 l
+230 640 l
+230 620 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+60 560 m
+340 560 l
+340 620 l
+60 620 l
+h
+</path>
+<text pos="200.0 608" stroke="black" type="label" halign="center" valign="center">\texttt{alAlgorithmStep()}</text>
+<text pos="200.0 569" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{alAlgorithm.c}, \texttt{alFilter.c}, \texttt{alParams.h}</text>
+<text pos="200 548" stroke="darkgray" type="label" halign="center" valign="top" size="small">dieselben Dateien, unver\"andert</text>
+</page>
+</ipe>

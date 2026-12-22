@@ -57,6 +57,8 @@ Verglichen wird gegen die `#define` aus `halADC12.h`, `driverSensors.h` und `msp
 
 > **Bei der Überprüfung** sprechen wir über Ihre Testfälle: **warum** Sie etwas **wie** geprüft haben.
 
+↩ Zurück zu [Testing in Einheit 7](../README.md#testing)
+
 ---
 
 [⬆ Zurück zur Aufgabenstellung](../README.md)

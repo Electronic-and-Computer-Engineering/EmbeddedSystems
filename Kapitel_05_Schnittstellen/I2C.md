@@ -39,6 +39,8 @@ Gültigkeitsregel: **SDA darf sich nur ändern, während SCL low ist.** Die einz
 | **Start** | HIGH | fallende Flanke |
 | **Stopp** | HIGH | steigende Flanke |
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Open Drain und Pull-Ups
@@ -58,6 +60,8 @@ Das hat drei Konsequenzen:
 | Standard Mode | 100 kHz |
 | Fast Mode | 400 kHz |
 | Fast Mode Plus | 1 MHz |
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -80,6 +84,8 @@ Jedes weitere Byte wird ebenso quittiert. Beim Lesen quittiert der **Master**: E
 
 > **Adressen mit und ohne Shift:** Die 7-Bit-Adresse steht in den oberen Bits des Adressbytes. Manche Datenblätter geben die Adresse bereits um ein Bit nach links geschoben an (8-Bit-Schreibweise), andere als reine 7-Bit-Zahl. Der MSP430 erwartet in `UCBxI2CSA` die **7-Bit-Variante**. Eine Adresse, die um den Faktor zwei danebenliegt, ist die zweithäufigste Fehlerursache nach den Pull-Ups.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Repeated Start
@@ -94,6 +100,8 @@ S  [Addr+W]  ACK  [RegAddr]  ACK  Sr  [Addr+R]  ACK  [Data]  NACK  P
 ```
 
 `S` = Start, `Sr` = Repeated Start, `P` = Stopp. Genau diesen Ablauf erzeugt `halI2CWriteRead()`.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -116,6 +124,8 @@ Der Teiler `br` entsteht aus SMCLK und der gewünschten Busfrequenz – und er i
 
 Die tatsächliche SCL-Frequenz liegt deshalb **unter** den angeforderten 400 kHz. Wie weit, rechnen Sie aus Taktquelle und Teiler selbst aus – und messen es anschließend am Analog Discovery nach.
 > **Port-Mapping:** Die `PxMAP`-Register sind schreibgeschützt und müssen über `PMAPKEYID` entsperrt werden; danach schließt sich das Fenster wieder. Sehen Sie sich in `halGPIO.c` an, wie das gelöst ist.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -145,6 +155,8 @@ Das Vektorregister liefert unter anderem `USCI_I2C_UCNACKIFG`, `USCI_I2C_UCTXIFG
 
 Ein Detail, das beim Lesen des Codes auffällt: Das Setzen von `UCTXSTT` löst die Startbedingung samt Adressbyte aus, und das Modul meldet sich danach selbst über `UCTXIFG` zurück, um das erste Datenbyte abzuholen. Der Ablauf ist also nicht linear programmiert, sondern verteilt sich über mehrere Aufrufe derselben ISR.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Ablauf im Interrupt
@@ -172,6 +184,8 @@ Zwei Stellen verdienen besondere Aufmerksamkeit:
 
 **Die NACK-Behandlung.** Ohne sie bleibt eine Übertragung an einen nicht vorhandenen Teilnehmer hängen, und der Bus bleibt belegt. Das Modul setzt in diesem Fall die Stoppbedingung, verwirft anstehende Flags und bricht komplett ab.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Das bereitgestellte Modul
@@ -198,6 +212,8 @@ if (halI2CError()) { /* kein Teilnehmer */ }
 ```
 
 > **Achtung:** Die übergebenen Arrays müssen gültig bleiben, bis `halI2CBusy()` eine 0 liefert. Das Modul merkt sich den **Zeiger**, nicht den Inhalt.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen) · [[AUFGABE] Funktionsdiagramm der vorgegebenen Module](README.md#aufgabe-funktionsdiagramm-der-vorgegebenen-module)
 
 ---
 

@@ -1,4 +1,4 @@
-[⬅ Zurück zur Kapitelübersicht](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬅ Zurück zur Kapitelübersicht](../README.md#einheitsübersicht--aufgabenstellungen)
 # Schnittstellen: SPI, UART, I2C
 
 ## Inhalt
@@ -195,7 +195,7 @@ Die letzte Frage ist die unangenehmste: Sie erklärt, warum ein zweiter Konfigur
 
 Das LC-Display des Crazy Car Controllers wird über die SPI-Schnittstelle USCI_B1 angesteuert. Dazu müssen sowohl die I/O-Pins als auch das USCI-Modul korrekt initialisiert werden. Die Datenübertragung erfolgt interruptgesteuert, um die CPU zu entlasten.
 
-> Grundlagen und Register: ➡ **[SPI am MSP430](SPI.md)**
+> **Vorher lesen:** ➡ [SPI am MSP430](SPI.md)
 
 ### [AUFGABE] USCI B1 – SPI implementieren
 
@@ -313,7 +313,7 @@ typedef struct {
    - Alle weiteren Bytes schreibt die ISR, bis `TxData.len` erreicht ist
 
 8. **ISR-Funktion (RX-Interrupt) programmieren:**
-   - Die ISR wird über das **RX**-Interrupt angestoßen, nicht über TX – die Begründung steht im Unterkapitel.
+   - Die ISR wird über das **RX**-Interrupt angestoßen, nicht über TX – die Begründung steht im [Unterkapitel](SPI.md#ablauf-einer-übertragung).
    - Abbruchbedingung: Vergleich von `TxData.cnt` mit `TxData.len`
    - Ist die Übertragung vollständig, `TxSuc` auf 1 setzen. Dieses Bit dient später dazu, auf das Ende einer Übertragung zu warten – etwa bei der Displayinitialisierung.
    - Die Abfrage über `UCB1IV` ist dieselbe Konstruktion, die Sie bei `P1IV` in Einheit 2 kennengelernt haben und die Ihnen in den vorgegebenen UART- und I2C-Modulen wieder begegnet. Da hier nur eine Interruptquelle freigegeben ist, wäre eine direkte Abfrage von `UCB1IFG` ebenfalls korrekt – überlegen Sie, warum sie das bei mehreren freigegebenen Quellen nicht mehr wäre.
@@ -343,6 +343,8 @@ Diese Module schreiben Sie **nicht** selbst. Ihre Aufgabe ist es, sie in Betrieb
 Der UART läuft in dieser Einheit als Debug-Schnittstelle über `halUSCIA0`: über den eZ-FET-Backchannel des Debuggers, am PC als virtueller COM-Port. Er bleibt dabei auf der HAL-Ebene und wird direkt angesprochen – wer ihn später initialisiert und mit welcher Baudrate, ist eine Frage des Driver Layers und kommt in einer späteren Einheit.
 
 > **Achtung, für alle Module:** Die übergebenen Arrays müssen gültig bleiben, bis die Übertragung abgeschlossen ist. Die Module merken sich den **Zeiger**, nicht den Inhalt. Eine lokale Variable in einer Funktion, die vorher zurückkehrt, führt zu Datenmüll auf der Leitung.
+
+> **Vorher lesen:** ➡ [UART am MSP430](UART.md) · ➡ [I2C am MSP430](I2C.md)
 
 ### [AUFGABE] UART und I2C in Betrieb nehmen
 
@@ -378,6 +380,8 @@ Der UART läuft in dieser Einheit als Debug-Schnittstelle über `halUSCIA0`: üb
 7. **[Meilensteinüberprüfung]** Rechnen Sie den Baudratenteiler für Ihre Taktfrequenz und 57600 Baud nach. Welchen Wert nimmt der Modulator an, und warum ist er nötig?
 
 8. **[Meilensteinüberprüfung]** Rechnen Sie dieselbe Teilung für 9600 Baud nach. Wie groß ist die relative Abweichung jeweils, und welche der beiden Baudraten ist damit unkritischer?
+
+> **Vorher lesen:** ➡ [UART: Das bereitgestellte Modul](UART.md#das-bereitgestellte-modul) · ➡ [I2C: Das bereitgestellte Modul](I2C.md#das-bereitgestellte-modul)
 
 ### [AUFGABE] Funktionsdiagramm der vorgegebenen Module
 
@@ -501,4 +505,4 @@ In dieser Einheit schreiben Sie die Tests für alle drei Module eigenständig:
 
 - John H. Davies, **MSP430 Microcontroller Basics**, Newnes/Elsevier, ISBN 978‑0‑7506‑8276‑3.  
 
-[⬆ Zurück zum Hauptverzeichnis](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬆ Zurück zum Hauptverzeichnis](../README.md#einheitsübersicht--aufgabenstellungen)

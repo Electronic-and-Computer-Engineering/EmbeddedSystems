@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" fill="white" pen="normal">
+120 790 m
+280 790 l
+280 822 l
+120 822 l
+h
+</path>
+<text pos="200.0 806.0" stroke="black" type="label" halign="center" valign="center">Sollwert \texttt{WALL\_TARGET}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 790 m
+200 766 l
+</path>
+<path stroke="black" fill="white" pen="heavier">
+12 0 0 12 200 754 e
+</path>
+<text pos="200 754" stroke="black" type="label" halign="center" valign="center" size="small">$-$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 742 m
+200 718 l
+</path>
+<text pos="208 730" stroke="darkgray" type="label" halign="left" valign="center" size="small">Fehler $e$</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 680 m
+300 680 l
+300 718 l
+100 718 l
+h
+</path>
+<text pos="200.0 706" stroke="black" type="label" halign="center" valign="center">begrenzen</text>
+<text pos="200.0 689" stroke="darkgray" type="label" halign="center" valign="center" size="small">$\pm$\texttt{ERR\_MAX}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+150 680 m
+150 640 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+250 680 m
+250 640 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+70 596 m
+190 596 l
+190 640 l
+70 640 l
+h
+</path>
+<text pos="130.0 628" stroke="black" type="label" halign="center" valign="center">P</text>
+<text pos="130.0 605" stroke="darkgray" type="label" halign="center" valign="center" size="small">$\texttt{KP} \cdot e$</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+210 596 m
+330 596 l
+330 640 l
+210 640 l
+h
+</path>
+<text pos="270.0 628" stroke="black" type="label" halign="center" valign="center">D</text>
+<text pos="270.0 605" stroke="darkgray" type="label" halign="center" valign="center" size="small">$\texttt{KD} \cdot \Delta e / \Delta t$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+130 596 m
+130 576 l
+188 566 l
+</path>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+270 596 m
+270 576 l
+212 566 l
+</path>
+<path stroke="black" fill="white" pen="heavier">
+12 0 0 12 200 560 e
+</path>
+<text pos="200 560" stroke="black" type="label" halign="center" valign="center" size="small">$+$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 548 m
+200 524 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 480 m
+300 480 l
+300 524 l
+100 524 l
+h
+</path>
+<text pos="200.0 512" stroke="black" type="label" halign="center" valign="center">Vorzeichen, begrenzen</text>
+<text pos="200.0 489" stroke="darkgray" type="label" halign="center" valign="center" size="small">$\times$ Seite, $\pm 100$ \%</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 480 m
+200 456 l
+</path>
+<text pos="208 468" stroke="darkgray" type="label" halign="left" valign="center" size="small">Lenkung</text>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 412 m
+300 412 l
+300 456 l
+100 456 l
+h
+</path>
+<text pos="200.0 444" stroke="black" type="label" halign="center" valign="center">Servo, Fahrzeug</text>
+<text pos="200.0 421" stroke="darkgray" type="label" halign="center" valign="center" size="small">f\"ahrt n\"aher zur Wand oder weg</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 412 m
+200 388 l
+</path>
+<path stroke="black" fill="lightgray" pen="heavier">
+100 344 m
+300 344 l
+300 388 l
+100 388 l
+h
+</path>
+<text pos="200.0 376" stroke="black" type="label" halign="center" valign="center">Seitensensor</text>
+<text pos="200.0 353" stroke="darkgray" type="label" halign="center" valign="center" size="small">Abstand schr\"ag zur Wand</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 344 m
+200 324 l
+</path>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+100 280 m
+300 280 l
+300 324 l
+100 324 l
+h
+</path>
+<text pos="200.0 312" stroke="black" type="label" halign="center" valign="center">Tiefpass</text>
+<text pos="200.0 289" stroke="darkgray" type="label" halign="center" valign="center" size="small">\texttt{alFilterLowpass()}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+100 302 m
+40 302 l
+40 754 l
+188 754 l
+</path>
+<text pos="46 530" stroke="darkgray" type="label" halign="left" valign="center" size="small">Istwert</text>
+</page>
+</ipe>

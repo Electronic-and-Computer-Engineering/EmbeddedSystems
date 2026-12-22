@@ -1,4 +1,4 @@
-[⬅ Zurück zur Kapitelübersicht](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬅ Zurück zur Kapitelübersicht](../README.md#einheitsübersicht--aufgabenstellungen)
 # PWM-Erzeugung, Aktorik
 
 ## Inhalt
@@ -273,4 +273,4 @@ In dieser Einheit wird zum ersten Mal der Driver Layer geprüft:
 
 - John H. Davies, **MSP430 Microcontroller Basics**, Newnes/Elsevier, ISBN 978‑0‑7506‑8276‑3.  
 
-[⬆ Zurück zum Hauptverzeichnis](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬆ Zurück zum Hauptverzeichnis](../README.md#einheitsübersicht--aufgabenstellungen)

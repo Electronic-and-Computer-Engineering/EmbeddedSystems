@@ -192,6 +192,8 @@ Das Display hängt am SPI, aber zwei seiner Leitungen gehören nicht dazu. Beide
 
 In Einheit 5 haben Sie das Chip Select auf demselben Weg angelegt. Das vorgegebene `driverLCD.c` ruft die drei Schaltfunktionen bereits auf – ohne sie lässt es sich nicht übersetzen. Deshalb steht diese Aufgabe am Anfang.
 
+> **Vorher lesen:** ➡ [Befehl oder Bildpunkt](Display.md#befehl-oder-bildpunkt)
+
 ### [AUFGABE] A0- und Reset-Leitung setzen
 
 1. **Pins ermitteln** und das Ergebnis in die Tabelle aus Einheit 5 nachtragen:
@@ -309,7 +311,7 @@ void driverLCDClear       (void);                                               
 
 Die ersten beiden warten intern auf das Ende der vorigen SPI-Übertragung, schalten A0 um und stoßen `halUSCIB1Transmit()` aus Einheit 5 an; das Chip Select wird dort gesetzt, nicht hier.
 
-> Bildspeicher, A0-Leitung und Fonttabelle: ➡ **[Das Display am SPI](Display.md)**
+> **Vorher lesen:** ➡ [Seiten und Spalten](Display.md#seiten-und-spalten) · ➡ [Die Initialisierungssequenz](Display.md#die-initialisierungssequenz) · ➡ [Zeichen aus der Fonttabelle](Display.md#zeichen-aus-der-fonttabelle)
 
 ### [AUFGABE] driverLCD – Text und Zahlen ausgeben
 
@@ -379,6 +381,8 @@ Die folgenden vier Aufgaben bauen aufeinander auf: zuerst die Kommunikation star
 
 ---
 
+> **Vorher lesen:** ➡ [Warum ein Frame nötig ist](Kommunikation.md#warum-ein-frame-nötig-ist) · ➡ [Wer die Vereinbarung besitzt](Kommunikation.md#wer-die-vereinbarung-besitzt) · ➡ [USB oder Bluetooth](Kommunikation.md#usb-oder-bluetooth-die-umschaltung) · ➡ [Der zweite UART](Kommunikation.md#der-zweite-uart)
+
 ### [AUFGABE] driverComInit – Kommunikation starten
 
 Diese Funktion ist vorgegeben. Sie zu lesen lohnt trotzdem, denn sie ist die einzige Stelle, an der Ihr Protokoll in den HAL hineinwandert – alles Spätere baut darauf auf.
@@ -446,6 +450,8 @@ Welches der beiden UART-Module dabei angesprochen wird, steht nicht in `driverCo
 
 ---
 
+> **Vorher lesen:** ➡ [Die beiden Frameformate](Kommunikation.md#die-beiden-frameformate) · ➡ [Ein Zahlenwert, zwei Bytes](Kommunikation.md#ein-zahlenwert-zwei-bytes) · ➡ [Negative Zahlen](Kommunikation.md#negative-zahlen) · ➡ [Die Gegenstelle am PC](Kommunikation.md#die-gegenstelle-am-pc)
+
 ### [AUFGABE] driverComSend – Frame packen
 
 Grau ist Ihre Arbeit, weiß ist vorgegeben, der Ausgang nach rechts ist ein `return 0`. Die TODO-Nummern stehen so in `driverCom.c`:
@@ -496,6 +502,8 @@ Die Funktion bekommt ein Array mit `COM_TX_VAL_COUNT` Werten. Die Framelänge is
 7. **[Meilensteinüberprüfung]** Warum liegt `comTxFrame` global in `driverCom.c` und nicht als lokale Variable in `driverComSend()`?
 
 ---
+
+> **Vorher lesen:** ➡ [Die beiden Frameformate](Kommunikation.md#die-beiden-frameformate)
 
 ### [AUFGABE] driverComReceive – Frame auspacken
 

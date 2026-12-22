@@ -27,6 +27,8 @@ Der Faktor 2, weil das Licht hin und zurück läuft. Für 1 m sind das rund 6,7 
 
 Im Unterschied zu den Sharp-Sensoren gibt es keine Kennlinie, keine Mehrdeutigkeit im Nahbereich, und eine ungültige Messung wird als Status gemeldet.
 
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
+
 ## Der VL53L1X
 
 | | |
@@ -37,6 +39,8 @@ Im Unterschied zu den Sharp-Sensoren gibt es keine Kennlinie, keine Mehrdeutigke
 | Schnittstelle | I2C, höchstens 400 kHz |
 | Adresse ab Werk | `0x29` (7 Bit) |
 | XSHUT | LOW = Sensor aus, HIGH = Sensor läuft |
+
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
 
 ## Drei Sensoren, eine Adresse
 
@@ -60,6 +64,8 @@ Die neue Adresse steht in einem Register, nicht im Flash. Nach jedem Einschalten
 
 > `VL53L1X_SetI2CAddress()` erwartet die neue Adresse als **8-Bit-Wert**, also um eins nach links geschoben. Alle anderen Funktionen bekommen die 7-Bit-Adresse.
 
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
+
 ## Die Bibliothek von ST
 
 Die Bibliothek (*Ultra Lite Driver*, ULD) kennt keinen Mikrocontroller. Für den Zugriff auf den Bus ruft sie acht Funktionen auf, die jede Plattform selbst bereitstellen muss. Diese stehen in `vl53l1_platform.c` und rufen Ihren I2C-HAL aus Einheit 5:
@@ -75,6 +81,8 @@ Die Bibliothek (*Ultra Lite Driver*, ULD) kennt keinen Mikrocontroller. Für den
 | `VL53L1_WaitMs()` | `delayMsBlocked()` |
 
 Die Registeradressen des Sensors sind 16 Bit breit, und der Sensor ist Big Endian. Beides gleicht die Plattformschicht aus.
+
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
 
 ## Der Messzyklus
 
@@ -92,6 +100,8 @@ Genau das macht `driverTofGetDistance()`:
 | `0` | neuer, gültiger Wert | wird geschrieben |
 | `1` | noch keine neue Messung | bleibt |
 | `2` | Messung ungültig, z. B. nichts in Reichweite | bleibt |
+
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
 
 ## Einstellungen nach dem Init
 
@@ -130,6 +140,8 @@ Einzelne Werte setzen Sie mit den Befehlen der Bibliothek, ebenfalls bei gestopp
 
 Jede Funktion hat ein `Get`-Gegenstück, z. B. `VL53L1X_GetTimingBudgetInMs()`, mit dem Sie im Debugger prüfen, was wirklich eingestellt ist. Die Kalibrierfunktionen stehen in `VL53L1X_calibration.h`.
 
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden) · [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
+
 ## Was vorgegeben ist
 
 | | |
@@ -138,6 +150,8 @@ Jede Funktion hat ein `Get`-Gegenstück, z. B. `VL53L1X_GetTimingBudgetInMs()`, 
 | `driverTof.c/.h` | vollständig, inklusive Adressvergabe |
 
 **Ihre Arbeit:** die drei XSHUT-Leitungen im HAL und `halToFSetShut()`, das Einbinden und der Nachweis, dass alle drei Sensoren messen.
+
+↩ Zurück zu [[AUFGABE] ToF-Sensoren einbinden](README.md#aufgabe-tof-sensoren-einbinden)
 
 ---
 

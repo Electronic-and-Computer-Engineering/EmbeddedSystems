@@ -40,6 +40,8 @@ void halInitTest(void)
 
 Mehr ist nicht nötig — die Include-Pfade aus Einheit 2 decken den Ordner bereits ab.
 
+↩ Zurück zu [Testing Einheit 5](../../Kapitel_05_Schnittstellen/Testing/Testing.md) · [Einheit 6](../../Kapitel_06_Display_Kommunikation/Testing/Testing.md) · [Einheit 7](../../Kapitel_07_Sensorik/Testing/Testing.md)
+
 ---
 
 ## `testHalTimerB0.c`
@@ -175,6 +177,8 @@ Verwenden Sie in Tests immer die Makros aus dem Herstellerheader, nie die Zahlen
 5. [Meilensteinüberprüfung] `compareValueMatchesCalculation()` vergleicht ein Register gegen ein Makro. Welchen Fehler würde dieser Test **nicht** bemerken?
 
 Punkt 5 ist der Grund, warum die Oszilloskopmessung aus der Hauptaufgabe nicht entfällt: Ein Test kann prüfen, ob im Register das steht, was die Rechnung vorgibt — ob die Rechnung selbst stimmt, zeigt nur die Messung.
+
+↩ Zurück zu [Testing in Einheit 3](../README.md#testing)
 
 ---
 

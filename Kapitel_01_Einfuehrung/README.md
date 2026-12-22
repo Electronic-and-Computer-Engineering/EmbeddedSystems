@@ -1,4 +1,4 @@
-[⬅ Zurück zur Kapitelübersicht](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬅ Zurück zur Kapitelübersicht](../README.md#einheitsübersicht--aufgabenstellungen)
 
 # Crazy Car Platine – Einführung, I/O-Port Konfiguration
 
@@ -197,6 +197,8 @@ Der **Register-Viewer** erlaubt das Live-Ändern und Einsehen von Registerinhalt
   <img src="./media/FolderStructure.png" alt="Include Options">
 </p>
 
+↩ Zurück zu [Einheit 3: Power Management Module (PMM)](../Kapitel_03_TimerB0/README.md#power-management-module-pmm)
+
 ### Debugger
 
 - Download & Debug: Programmieren und Ausführen direkt auf der Hardware
@@ -333,4 +335,4 @@ In dieser Aufgabe geht es darum, die Beschaltung der Crazy-Car-Platine – wie s
 
 - John H. Davies, **MSP430 Microcontroller Basics**, Newnes/Elsevier, ISBN 978‑0‑7506‑8276‑3.  
 
-[⬆ Zurück zum Hauptverzeichnis](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬆ Zurück zum Hauptverzeichnis](../README.md#einheitsübersicht--aufgabenstellungen)

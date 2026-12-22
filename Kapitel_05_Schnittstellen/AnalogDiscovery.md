@@ -35,6 +35,8 @@ Für die Schnittstellenmessung werden zwei Instrumente gebraucht, und es ist wic
 
 > **Nicht gleichzeitig.** Protocol benutzt intern denselben Logikanalysator und Pattern-Generator. Läuft das Logic-Fenster parallel, streiten sich die beiden um die Pins. Schließen Sie es, und nutzen Sie zum Mitlesen den **Spy**-Modus im Protocol-Instrument – er dekodiert dasselbe.
 
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
+
 ---
 
 ## Anschluss
@@ -46,6 +48,8 @@ Für die Schnittstellenmessung werden zwei Instrumente gebraucht, und es ist wic
 **3. Pull-Ups beim I2C.** Das Analog Discovery hat **keine** zuschaltbaren Pull-Ups; SDA und SCL brauchen externe Widerstände – bei den 400 kHz dieses Projekts 2,2 kΩ. Prüfen Sie zuerst im [Schaltplan](https://fhjoanneum-my.sharepoint.com/:b:/g/personal/florian_mayer_fh-joanneum_at/EfXYu-rqsLRErJbybsbN4AEB_RUMizJhwpb5D_ysimZehA?e=Ti7PtO), ob die Platine welche bestückt hat. Fehlen sie, bleiben beide Leitungen auf undefiniertem Pegel und der Bus meldet sich als dauerhaft belegt.
 
 > **VORSICHT:** Die Aufschrift **MOSI und CLK am Displayboard sind vertauscht.** Gehen Sie beim Anschließen nach dem Schaltplan, nicht nach dem Aufdruck.
+
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
 
 ---
 
@@ -65,6 +69,8 @@ Tragen Sie Ihre Zuordnung ein. Die Controllerpins der vorgegebenen Module stehen
 | I2C SDA | P2.6 | |
 
 Wenn Sie bei einem Pinpaar unsicher sind, welche Leitung TXD ist, legen Sie **beide** auf je einen DIO-Kanal: Dort entsteht beim Senden Aktivität, die andere bleibt im Ruhepegel. Das ist schneller als die Suche in der Port-Funktionstabelle.
+
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
 
 ---
 
@@ -90,6 +96,8 @@ Wenn Sie bei einem Pinpaar unsicher sind, welche Leitung TXD ist, legen Sie **be
 
 6. **Aufzeichnen** – **Single** für eine einzelne Aufzeichnung, **Run** für fortlaufende. Für die Dokumentation ist *Single* das Richtige: ein stehendes Bild, das sich vermessen lässt.
 
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
+
 ---
 
 ## Dekoder-Einstellungen
@@ -109,6 +117,8 @@ Wenn Sie bei einem Pinpaar unsicher sind, welche Leitung TXD ist, legen Sie **be
 Die Adressdarstellung beim I2C ist die klassische Falle: Stellt der Dekoder 8 Bit *mit* R/W-Bit dar, erscheint Ihre Adresse um den Faktor zwei verschoben, obwohl die Übertragung korrekt ist. Vergleichen Sie im Zweifel mit dem Wert, den Sie in `UCB0I2CSA` geschrieben haben.
 
 Der SPI-Dekoder zeigt in der Grundform eine Datenleitung. Für SIMO und SOMI gleichzeitig gibt es eine eigene Variante – sinnvoll, sobald Sie den Empfangspfad prüfen.
+
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
 
 ---
 
@@ -131,6 +141,8 @@ Beim UART gibt es keine Master-/Slave-Rolle – deshalb spricht die Aufgabenstel
 
 **Beim I2C-Slave** zusätzlich: Adresse (7 Bit), Anzahl der zu quittierenden Schreibbytes, und die Bytes, die bei einem Lesezugriff zurückgehen. Erst damit entsteht eine vollständige Übertragung mit ACK.
 
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
+
 ---
 
 ## Aufzeichnen und dokumentieren
@@ -142,6 +154,8 @@ Beim UART gibt es keine Master-/Slave-Rolle – deshalb spricht die Aufgabenstel
 **Exportieren.** *File → Export* speichert das Bild als PNG oder die Rohwerte als CSV. Für das Protokoll genügen die PNGs – mit sichtbarer Dekoderzeile, sonst ist nicht nachvollziehbar, was gemessen wurde.
 
 Benennen Sie die Dateien so, dass die Einstellung mitgeht, z. B. `uart_debug_57600.png`. Vier Screenshots mit gleichem Namen sind im Protokoll nicht mehr auseinanderzuhalten.
+
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
 
 ---
 
@@ -157,6 +171,8 @@ Benennen Sie die Dateien so, dass die Einstellung mitgeht, z. B. `uart_debug_576
 | Bild zeigt irgendeinen Ausschnitt | kein Trigger gesetzt |
 | Bits fehlen, Timing springt | Abtastrate zu niedrig |
 | Protocol reagiert nicht | Logic-Fenster läuft parallel |
+
+↩ Zurück zu [Messaufgabe Einheit 5](README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 6](../Kapitel_06_Display_Kommunikation/README.md#aufgabe-messen-am-analog-discovery) · [Messaufgabe Einheit 7](../Kapitel_07_Sensorik/README.md#aufgabe-messen-am-analog-discovery)
 
 ---
 

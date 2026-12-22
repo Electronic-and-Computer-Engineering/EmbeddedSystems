@@ -1,4 +1,4 @@
-[⬅ Zurück zur Kapitelübersicht](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬅ Zurück zur Kapitelübersicht](../README.md#einheitsübersicht--aufgabenstellungen)
 
 # Digitale Ein-/Ausgabe
 
@@ -49,7 +49,7 @@ Am Ende dieser Einheit reagiert das Fahrzeug auf die Tasten – über Interrupts
 - [[AUFGABE] Recherche Allgemeine Interruptsteuerung](#recherche-durchzuführende-arbeit--dokumentation-für-die-meilensteinüberprüfung)
 - [[AUFGABE] Implementierung Allgemeine Interruptsteuerung](#implementierung-durchzuführende-arbeit--dokumentation-für-die-meilensteinüberprüfung)
 - [[AUFGABE] Debugging Übung](#aufgaben)
-- [[Nützlich] Entprellen eines Tasters](#entprellen-ein-gedankenbeispiel)
+- [[Nützlich] Entprellen eines Tasters](#taster-entprellen-ein-gedankenbeispiel)
 
 ## Rechendauer-Performance-Test
 
@@ -259,4 +259,4 @@ wird vollständig bereitgestellt, die Einrichtung ist in einer eigenen Anleitung
 - **MSP430F5335 Datasheet**, Texas Instruments, Document Number: SLAS590N, Rev. N, October 2018.  
   Verfügbar unter: [https://www.ti.com/lit/gpn/msp430f5335](https://www.ti.com/lit/gpn/msp430f5335)
 
-[⬆ Zurück zum Hauptverzeichnis](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬆ Zurück zum Hauptverzeichnis](../README.md#einheitsübersicht--aufgabenstellungen)

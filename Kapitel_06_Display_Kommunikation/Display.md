@@ -25,6 +25,8 @@ Das Display hat 128 × 64 Bildpunkte und keinerlei Eigenintelligenz. Es kennt ke
 
 Angesteuert wird es über die SPI-Schnittstelle, die Sie in Einheit 5 geschrieben haben. Damit ist das Display der erste sichtbare Nutzen Ihres eigenen HAL-Moduls: Was bisher am Analog Discovery als Rechteckmuster zu sehen war, wird jetzt zu Text auf einer Anzeige.
 
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
+
 ---
 
 ## Befehl oder Bildpunkt
@@ -44,6 +46,8 @@ halSetLCDData();    // A0 = 1
 ```
 
 Daraus ergibt sich der Weg jedes Bytes zum Display: warten, bis die vorige Übertragung fertig ist → A0 setzen → Bytes in den SPI-Puffer → Übertragung anstoßen. Dieser Weg ist in `driverLCD.c` vorgegeben und ruft die beiden Funktionen oben auf. Fehlen sie, lässt sich das Modul nicht übersetzen.
+
+↩ Zurück zu [[AUFGABE] A0- und Reset-Leitung setzen](README.md#aufgabe-a0--und-reset-leitung-setzen) · [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
 
 ---
 
@@ -98,6 +102,8 @@ pos[2] = LSB_COL_ADDR + (col & 0x0F);   // untere vier Bit der Spalte
 
 `col >> 4` schiebt die oberen vier Bit nach unten, `col & 0x0F` blendet alles außer den unteren vier aus. Beide Hälften werden auf das jeweilige Befehlsmakro addiert – das ist der ganze Trick. Rechnen Sie es für Spalte 127 einmal von Hand nach, dann ist klar, warum das Display sonst in der falschen Spalte schreibt.
 
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
+
 ---
 
 ## Die Initialisierungssequenz
@@ -121,6 +127,8 @@ Zwei Dinge daran sind trotzdem erwähnenswert:
 
 **`ELEC_VOL_VALUE` ist der Kontrast.** Wenn die Anzeige blass oder komplett schwarz ist, liegt es in neun von zehn Fällen an diesem einen Wert – nicht an Ihrem Treiber.
 
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
+
 ---
 
 ## Zeichen aus der Fonttabelle
@@ -143,6 +151,8 @@ Damit sind Textausgabe und Zahlendarstellung reine Programmieraufgaben – und g
 - `char` ist auf dem MSP430 **vorzeichenbehaftet**. Was ergibt `font_table[c]` für ein Zeichen mit Code 200?
 - Eine Zahl muss in Ziffern zerlegt werden, bevor sie Text wird. `number % 10 + '0'` liefert die letzte Ziffer als ASCII – in welcher Reihenfolge fallen die Ziffern an, und in welcher müssen sie stehen?
 
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
+
 ---
 
 ## Fehlerbilder
@@ -154,6 +164,8 @@ Drei Dinge gehen in dieser Einheit erfahrungsgemäß zuerst schief. Alle drei se
 | Programm bleibt beim ersten Displayzugriff stehen | `halUSCIB1Init()` aus Einheit 5 setzt `TxSuc` nicht auf 1. Das Statusbit steht nach dem Reset auf 0, und `lcdSend()` wartet auf ein Ende, das nie kommt. Ein Testfall aus Einheit 5 prüft genau das. |
 | Anzeige bleibt dunkel oder zufällig gefüllt | A0- oder Reset-Pin falsch gewählt, oder die Reset-Polarität verdreht. Im Debugger `PxDIR` und `PxOUT` ansehen. |
 | Zeichen erscheinen, aber verzerrt oder verschoben | Kontrast (`ELEC_VOL_VALUE`) oder die Vertauschung von MOSI und CLK am Displayboard – der Aufdruck stimmt nicht, der Schaltplan schon. |
+
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
 
 ---
 
@@ -171,6 +183,8 @@ Drei Dinge gehen in dieser Einheit erfahrungsgemäß zuerst schief. Alle drei se
 Offen bleiben `driverLCDWriteText()` und `driverLCDWriteUInt()` – sie sind in `driverLCD.c` als TODO 1 und 2 markiert. Beide enthalten das, was sich nicht abschreiben lässt: Zeilenumbruch, Abbruch am Displayende und die Zerlegung einer Zahl in Ziffern. Nicht in der Datei, sondern im HAL liegen die beiden Steuerleitungen: `halSetLCDCmd()`, `halSetLCDData()` und `halSetLCDReset()` schreiben Sie selbst.
 
 > **`driverLCDInit()` ruft `driverLCDClear()` auf.** Beide sind vorgegeben – nach dem ersten Start muss die Anzeige deshalb leer sein. Ist sie es nicht, stimmt etwas an den Steuerleitungen oder am SPI, nicht an Ihrem Treiber.
+
+↩ Zurück zu [[AUFGABE] driverLCD – Text und Zahlen ausgeben](README.md#aufgabe-driverlcd--text-und-zahlen-ausgeben)
 
 ---
 

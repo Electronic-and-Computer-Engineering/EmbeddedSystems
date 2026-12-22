@@ -27,6 +27,8 @@ Der ADC12_A ist ein **SAR-Wandler** (Successive Approximation Register). Er verg
   <img src="./media/SARExample.png" alt="SAR-Wandlung">
 </p>
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Sample and Hold
 
 Während der zwölf Vergleiche darf sich die Eingangsspannung nicht ändern. Deshalb lädt der Wandler zuerst einen kleinen Kondensator auf die Eingangsspannung (**Sample**) und trennt ihn dann vom Eingang (**Hold**).
@@ -35,6 +37,8 @@ Wie lange geladen werden muss, hängt vom Innenwiderstand der Quelle ab. Je hoch
 
 Zu kurz abgetastet heißt: zu klein gemessen, und der Wert hängt vom vorher gemessenen Kanal ab.
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Referenz und Auflösung
 
 Der Rohwert ist das Verhältnis der Eingangsspannung zur Referenz:
@@ -42,6 +46,8 @@ Der Rohwert ist das Verhältnis der Eingangsspannung zur Referenz:
 $$U_{\text{ein}} = \frac{\text{Rohwert} \cdot U_{\text{ref}}}{4095}$$
 
 Verwendet wird die interne Referenz mit 2,5 V. Was darüber liegt, ergibt 4095.
+
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
 
 ## Sequenz und Auslöser
 
@@ -65,6 +71,8 @@ Gestartet wird die Sequenz über `ADC12SHSx`:
 
 Mit `ADC12MSC` genügt eine Flanke für die ganze Sequenz. Danach muss `ADC12ENC` einmal gelöscht und wieder gesetzt werden, sonst nimmt der Wandler keinen neuen Auslöser an. Das erledigt die DMA-ISR.
 
+↩ Zurück zu [[AUFGABE] Modifikationen für ADC und DMA: Pins und TB0.1 einrichten](README.md#aufgabe-modifikationen-für-adc-und-dma-pins-und-tb01-einrichten) · [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Register
 
 <p align="center">
@@ -86,6 +94,8 @@ Mit `ADC12MSC` genügt eine Flanke für die ganze Sequenz. Danach muss `ADC12ENC
 | `ADC12MCTLx` | `ADC12INCHx`, `ADC12SREFx`, `ADC12EOS` | Eingang, Referenz, Sequenzende |
 | `ADC12MEMx` | – | Ergebnis |
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Die Sharp-Sensoren
 
 Die IR-Sensoren arbeiten mit **Triangulation**: Der reflektierte Lichtstrahl trifft je nach Entfernung an einer anderen Stelle auf einen positionsempfindlichen Detektor. Ausgegeben wird eine analoge Spannung.
@@ -106,6 +116,8 @@ Am Crazy Car gibt es zwei Typen:
 
 Welcher Typ an welchem Kanal hängt, steht auf dem Sensor.
 
+↩ Zurück zu [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
+
 ## Kennlinien
 
 <p align="center">
@@ -125,6 +137,8 @@ Beide Kennlinien haben dieselbe Form, und daraus folgt alles Weitere:
 - **Jeder Sensor ist etwas anders.** Exemplarstreuung, Einbauhöhe, Neigung und ein Ausschnitt in der Karosserie verschieben die Kurve. Deshalb wird jeder Sensor in seiner Einbaulage kalibriert.
 - **Sensortakt und Abtasttakt sind verschieden.** Der Sensor selbst liefert nur rund 23-mal je Sekunde einen neuen Wert, der ADC tastet mit 120 Hz ab – jeder Sensorwert wird also etwa fünfmal gewandelt. Dazwischen rauscht der Ausgang; die DMA-ISR mittelt deshalb.
 
+↩ Zurück zu [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
+
 ## Lookup-Table
 
 Statt einer Formel wird die Kennlinie als Tabelle abgelegt. Ein Eintrag je Rohwert wären 4096 Einträge; es genügen 256, der Index ist der Rohwert um 4 Stellen nach rechts geschoben (`LUT_SHIFT`). Der Eintrag ist der Abstand in mm.
@@ -136,6 +150,8 @@ Statt einer Formel wird die Kennlinie als Tabelle abgelegt. Ein Eintrag je Rohwe
 | 4080 … 4095 | 255 | kleinster Abstand |
 
 Die Tabellen in `driverSensorsLUT.c` gelten für den Sensortyp **und** die Einbaulage, in der gemessen wurde. In `irLut[]` bekommt jeder Kanal seine Tabelle.
+
+↩ Zurück zu [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
 
 ## Kalibrieren mit MATLAB
 
@@ -159,6 +175,8 @@ Je Sensor gibt es eine eigene Messdatei; das Skript bearbeitet immer genau einen
 
 Außerhalb der Messpunkte setzt das Skript den kleinsten bzw. größten gemessenen Abstand ein, statt das Polynom weiterzuführen.
 
+↩ Zurück zu [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
+
 ## Spannungsteiler
 
 Die Akkuspannung liegt über der Referenz. Ein Spannungsteiler aus R1 und R2 setzt sie herab:
@@ -167,6 +185,8 @@ $$U_{\text{ADC}} = U_{\text{Bat}} \cdot \frac{R_2}{R_1 + R_2}$$
 
 Der Teiler ist hochohmig ausgelegt, damit er den Akku kaum belastet. Die Werte von R1 und R2 stehen im Schaltplan.
 
+↩ Zurück zu [[AUFGABE] driverSensors erweitern](README.md#aufgabe-driversensors-erweitern)
+
 ## Was vorgegeben ist
 
 | | |
@@ -174,6 +194,8 @@ Der Teiler ist hochohmig ausgelegt, damit er den Akku kaum belastet. Die Werte v
 | `halADC12.c/.h` | vollständig |
 | `driverSensorsLUT.c/.h` | Tabellen und Zuordnung `irLut[]` |
 | `tools/polynomial_ES.m`, `tools/messungen/` | Tabelle neu erzeugen |
+
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
 
 ---
 

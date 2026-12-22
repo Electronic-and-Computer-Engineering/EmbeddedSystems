@@ -25,6 +25,8 @@ Ein Kanal braucht vier Angaben: **Quelle**, **Ziel**, **Anzahl** der Wörter und
 
 Jeder Transfer dauert zwei MCLK-Takte. In dieser Zeit ist die CPU angehalten – gewonnen wird, dass dafür weder eine Schleife noch eine Serviceroutine je Wert nötig ist.
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Transfermodi
 
 Feld `DMADT` in `DMAxCTL`:
@@ -40,6 +42,8 @@ Feld `DMADT` in `DMAxCTL`:
 
 Bei den nicht wiederholten Modi schaltet sich der Kanal nach dem Block ab und muss neu freigegeben werden.
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Adressmodi
 
 Felder `DMASRCINCR` und `DMADSTINCR` in `DMAxCTL`:
@@ -51,6 +55,8 @@ Felder `DMASRCINCR` und `DMADSTINCR` in `DMAxCTL`:
 | 3 | wird erhöht |
 
 `DMASRCBYTE` und `DMADSTBYTE` gelöscht bedeutet Wortbreite – der Reset-Zustand.
+
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
 
 ## Auslöser
 
@@ -89,6 +95,8 @@ Ein reservierter Auslöser löst nichts aus. Mit Nummer 30 lassen sich Kanäle v
 
 Im Sequenzbetrieb des ADC kommt der Auslöser nach der **letzten** Wandlung der Sequenz. Die DMA liest dann die Ergebnisregister und löscht damit deren Flags.
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Register
 
 | Register | Bits | Bedeutung |
@@ -108,6 +116,8 @@ Die Adressregister sind 20 Bit breit. Die Zuweisung braucht eine Typumwandlung:
 DMA0SA = (__SFR_FARPTR)&ADC12MEM0;
 ```
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Kopplung an den ADC
 
 1. `TB0.1` startet die Sequenz, der ADC wandelt A0 … A3.
@@ -117,6 +127,8 @@ DMA0SA = (__SFR_FARPTR)&ADC12MEM0;
 
 Fehlt in Schritt 4 das Umschalten von `ADC12ENC`, stehen plausible Werte im Puffer, die sich nie wieder ändern.
 
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
+
 ## Was vorgegeben ist
 
 | | |
@@ -124,6 +136,8 @@ Fehlt in Schritt 4 das Umschalten von `ADC12ENC`, stehen plausible Werte im Puff
 | `halDMA.h` | Prototyp, `DMA_BLOCK_SIZE` |
 | `halDMA.c`, Serviceroutine | vollständig |
 | `halDMA.c`, `halDMAInit()` | **Ihre Arbeit** – TODO 1 bis 7 |
+
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
 
 ---
 
@@ -135,6 +149,8 @@ Die DMA kann auch Speicher in Speicher kopieren, ausgelöst von der Software.
 2. Mit einer `for`-Schleife ins zweite kopieren. Messpin davor setzen, danach löschen, Dauer am Analog Discovery messen.
 3. Dasselbe mit DMA-Kanal 1: Blocktransfer, beide Adressen erhöhen, Auslöser `DMAREQ`, 64 Wörter. Kanal einschalten, mit `DMAREQ` in `DMA1CTL` starten, Dauer messen.
 4. **[Meilensteinüberprüfung]** Die CPU ist während des Blocktransfers angehalten. Was gewinnt man trotzdem gegenüber der Schleife?
+
+↩ Zurück zu [[AUFGABE] ADC und DMA einbinden](README.md#aufgabe-adc-und-dma-einbinden)
 
 ---
 

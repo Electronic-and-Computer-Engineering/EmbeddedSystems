@@ -1,4 +1,4 @@
-[⬅ Zurück zur Kapitelübersicht](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬅ Zurück zur Kapitelübersicht](../README.md#einheitsübersicht--aufgabenstellungen)
 # Clock System, TimerB0 Konfiguration
 
 ## Inhalt
@@ -9,7 +9,7 @@
 - [Unified Clock System (UCS)](#unified-clock-system-ucs)
 - [Timer Interrupts – Timer B0](#timer-interrupts--timer-b0)
 - [Blockierendes Warten](#blockierendes-warten)
-- [Zusätzlich Fragen für die Meilensteinüberprüfung](#zusätzlich-fragen-für-die-meilensteinüberprüfung)
+- [Zusätzlich Fragen für die Meilensteinüberprüfung](#zusätzliche-fragen-für-die-meilensteinüberprüfung)
 
 **Zu erreichende Ziele**
 
@@ -247,4 +247,4 @@ In dieser Einheit ergänzen Sie die bereitgestellte Testsuite zum ersten Mal um 
 
 - John H. Davies, **MSP430 Microcontroller Basics**, Newnes/Elsevier, ISBN 978‑0‑7506‑8276‑3.  
 
-[⬆ Zurück zum Hauptverzeichnis](../README.md#kapitelübersicht--aufgabenstellungen)
+[⬆ Zurück zum Hauptverzeichnis](../README.md#einheitsübersicht--aufgabenstellungen)

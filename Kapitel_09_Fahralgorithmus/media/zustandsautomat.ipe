@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261210170000" modified="D:20261210170000"/>
+<ipestyle name="minimal">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="normal" value="45"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="normal" value="7"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="black" value="0"/>
+<color name="darkgray" value="0.3"/>
+<color name="gray" value="0.5"/>
+<color name="lightgray" value="0.827"/>
+<color name="white" value="1"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts" value="8"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="opaque" value="1"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="normal" value="0.4"/>
+<pen name="thin" value="0.2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="normal" value="3"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="large" value="\large"/>
+<textsize name="normal" value="\normalsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="normal" begin="" end=""/>
+<layout paper="595 842" origin="0 0" frame="535 782"/>
+<titlestyle pos="0 0" size="normal" color="black"  valign="baseline"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" fill="white" pen="normal" dash="dashed">
+4 470 m
+396 470 l
+396 728 l
+4 728 l
+h
+</path>
+<text pos="12 718" stroke="darkgray" type="label" halign="left" valign="center" size="small">fahren</text>
+<path stroke="black" fill="white" pen="normal">
+110 780 m
+290 780 l
+290 820 l
+110 820 l
+h
+</path>
+<text pos="200.0 808" stroke="black" type="label" halign="center" valign="center">START</text>
+<text pos="200.0 789" stroke="darkgray" type="label" halign="center" valign="center" size="small">langsam geradeaus, Seite erkennen</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 780 m
+200 716 l
+</path>
+<text pos="208 748" stroke="darkgray" type="label" halign="left" valign="center" size="small">nach \texttt{DETECT\_MS}</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+110 672 m
+290 672 l
+290 716 l
+110 716 l
+h
+</path>
+<text pos="200.0 704" stroke="black" type="label" halign="center" valign="center">GERADE</text>
+<text pos="200.0 681" stroke="darkgray" type="label" halign="center" valign="center" size="small">Abstand zur Wand halten</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+10 500 m
+170 500 l
+170 544 l
+10 544 l
+h
+</path>
+<text pos="90.0 532" stroke="black" type="label" halign="center" valign="center">INNENKURVE</text>
+<text pos="90.0 509" stroke="darkgray" type="label" halign="center" valign="center" size="small">Wand voraus: weg von der Wand</text>
+<path stroke="black" fill="0.796 0.886 0.929" pen="heavier">
+230 500 m
+390 500 l
+390 544 l
+230 544 l
+h
+</path>
+<text pos="310.0 532" stroke="black" type="label" halign="center" valign="center">AUSSENKURVE</text>
+<text pos="310.0 509" stroke="darkgray" type="label" halign="center" valign="center" size="small">Wand weg: zur Wand</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+140 672 m
+60 544 l
+</path>
+<text pos="20 600" stroke="darkgray" type="label" halign="left" valign="center" size="small">vorne $&lt;$</text>
+<text pos="20 588" stroke="darkgray" type="label" halign="left" valign="center" size="small">\texttt{FRONT\_TURN}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+110 544 m
+175 672 l
+</path>
+<text pos="156 626" stroke="darkgray" type="label" halign="left" valign="center" size="small">vorne $&gt;$</text>
+<text pos="156 614" stroke="darkgray" type="label" halign="left" valign="center" size="small">\texttt{FRONT\_CLEAR}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+260 672 m
+340 544 l
+</path>
+<text pos="322 600" stroke="darkgray" type="label" halign="left" valign="center" size="small">Wand $\geq$</text>
+<text pos="322 588" stroke="darkgray" type="label" halign="left" valign="center" size="small">\texttt{SIDE\_LOST}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+290 544 m
+225 672 l
+</path>
+<text pos="264 586" stroke="darkgray" type="label" halign="right" valign="center" size="small">Wand $\leq$</text>
+<text pos="264 574" stroke="darkgray" type="label" halign="right" valign="center" size="small">\texttt{SIDE\_FOUND}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+170 522 m
+230 522 l
+</path>
+<text pos="200 510" stroke="darkgray" type="label" halign="center" valign="top" size="small">Wand $\geq$</text>
+<text pos="200 498" stroke="darkgray" type="label" halign="center" valign="top" size="small">\texttt{SIDE\_LOST}</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200 470 m
+200 424 l
+</path>
+<text pos="208 447" stroke="darkgray" type="label" halign="left" valign="center" size="small">steht \texttt{STUCK\_MS} lang trotz Gas</text>
+<path stroke="black" fill="white" pen="normal">
+110 380 m
+290 380 l
+290 424 l
+110 424 l
+h
+</path>
+<text pos="200.0 412" stroke="black" type="label" halign="center" valign="center">R\"UCKW\"ARTS</text>
+<text pos="200.0 389" stroke="darkgray" type="label" halign="center" valign="center" size="small">Nase zur freieren Seite</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+290 402 m
+410 402 l
+410 694 l
+290 694 l
+</path>
+<text pos="300 414" stroke="darkgray" type="label" halign="left" valign="center" size="small">nach \texttt{REVERSE\_MS}</text>
+</page>
+</ipe>

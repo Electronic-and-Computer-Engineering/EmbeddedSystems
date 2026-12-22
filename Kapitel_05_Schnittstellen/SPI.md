@@ -40,6 +40,8 @@ SPI ist **vollduplexfähig**: Bei jedem Taktimpuls wird gleichzeitig ein Bit ges
 
 Mehrere Slaves am selben Bus teilen sich SCLK, MOSI und MISO; jeder bekommt eine eigene CS-Leitung. Für *n* Teilnehmer braucht der Master also *3 + n* Leitungen.
 
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
+
 ---
 
 ## Taktphase und Polarität (CPOL, CPHA)
@@ -81,6 +83,8 @@ Welcher Modus zu verwenden ist, steht im Datenblatt des Slave-Bausteins. Passen 
 >
 > Für dieses Projekt (CPOL = 1, CPHA = 0) heißt das: `UCCKPL` **und** `UCCKPH` werden beide gesetzt. Wer `UCCKPH` auf 0 lässt, erzeugt genau das oben beschriebene Fehlerbild – und sucht es erfahrungsgemäß in der Verdrahtung statt im Register. Nachzulesen im Family User Guide, Kapitel 37, Registerbeschreibung `UCBxCTL0`.
 
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
+
 ---
 
 ## Schieberegister
@@ -88,6 +92,8 @@ Welcher Modus zu verwenden ist, steht im Datenblatt des Slave-Bausteins. Passen 
 Master und Slave besitzen je ein Schieberegister, und beide sind zu einem Ring verbunden. Pro Taktflanke rutscht ein Bit aus dem Master auf MOSI hinaus und gleichzeitig ein Bit von MISO in den Master hinein. Nach acht Takten haben beide Seiten ihren Inhalt getauscht.
 
 Daraus folgt: **Senden und Empfangen sind nicht trennbar.** Wer ein Byte vom Slave lesen will, muss ein Byte senden – meist ein Dummy-Wert – um den Takt zu erzeugen, der die Daten herausschiebt.
+
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
 
 ---
 
@@ -104,6 +110,8 @@ UCB1CTL1 |= UCSWRST;        // Modul in Reset
 // ... Konfiguration ...
 UCB1CTL1 &= ~UCSWRST;       // Modul freigeben
 ```
+
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
 
 ---
 
@@ -133,6 +141,8 @@ Die Zuordnung der Pins zu den Signalen SIMO, SOMI und CLK steht im gerätespezif
 
 > **Achtung bei der Benennung:** TI spricht nicht von MOSI und MISO, sondern von **SIMO** (Slave In, Master Out) und **SOMI** (Slave Out, Master In). Gemeint ist dasselbe.
 
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
+
 ---
 
 ## Takt und Teiler
@@ -144,6 +154,8 @@ $$f_{\text{SCLK}} = \frac{f_{\text{BRCLK}}}{\text{UCBRx}}$$
 `UCBRx` setzt sich aus `UCB1BR0` (Low-Byte) und `UCB1BR1` (High-Byte) zusammen. Als Taktquelle dient hier SMCLK.
 
 Anders als beim UART gibt es keinen Modulator – der Teiler ist ganzzahlig. Geht die gewünschte Frequenz nicht glatt auf, ergibt sich eine Abweichung. Bei SPI ist das unkritisch, weil der Takt mitübertragen wird: Der Slave folgt dem, was ankommt, solange seine im Datenblatt angegebene Maximalfrequenz nicht überschritten wird.
+
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
 
 ---
 
@@ -176,6 +188,8 @@ Für die meisten Teilnehmer genügt es, CS über die gesamte Übertragung aktiv 
 Deshalb gibt der HAL in diesem Projekt CS nach jedem vollständig übertragenen Byte wieder frei und zieht es vor dem nächsten erneut auf LOW. Das kostet praktisch nichts und hält die Schnittstelle für beide Arten von Teilnehmern verwendbar.
 
 Die Grenze dieses Vorgehens sollten Sie kennen: Ein Baustein, der eine mehrteilige Befehlsfolge innerhalb *eines* CS-Fensters erwartet, verliert den Zusammenhang, wenn CS zwischendurch steigt. Solche Teilnehmer brauchen eine Rahmenbildung auf Treiberebene – darauf kommen wir in Einheit 6 zurück.
+
+↩ Zurück zu [[AUFGABE] USCI B1 – SPI implementieren](README.md#aufgabe-usci-b1--spi-implementieren)
 
 ---
 

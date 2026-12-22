@@ -41,6 +41,8 @@ Nach dem Start-Bit tastet der Empfänger jedes folgende Bit in seiner **zeitlich
 
 Mit zwei Leitungen (TXD und RXD) ist der UART vollduplexfähig, allerdings immer nur zwischen genau zwei Teilnehmern. Eine Adressierung kennt das Protokoll nicht.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Warum die Baudrate genau stimmen muss
@@ -50,6 +52,8 @@ Weicht der Empfängertakt ab, verschiebt sich der Abtastzeitpunkt mit jedem Bit 
 Bei 8N1 sind zwischen Synchronisation und letztem Bit rund 9,5 Bitzeiten zu überbrücken. Damit die Abtastung in der zweiten Hälfte noch innerhalb des richtigen Bits liegt, gilt als Faustregel eine **Gesamtabweichung von etwa 2 %** – Sender und Empfänger zusammengenommen.
 
 Genau deshalb wird der UART vom stabilen Quarztakt gespeist und nicht vom internen DCO.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -69,6 +73,8 @@ PMAPKEYID = 0;                  // wieder sperren
 ```
 
 Nicht jeder Pin braucht das: Wo die Sonderfunktion fest auf dem Pin liegt, genügt das `PxSEL`-Bit. Beim SPI haben Sie genau diesen Fall.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -99,6 +105,8 @@ Nicht jeder Pin braucht das: Wo die Sonderfunktion fest auf dem Pin liegt, genü
 
 Die Statusbits `UCFE`, `UCOE` und `UCPE` sind diagnostisch wertvoll: Ein gesetztes `UCFE` deutet fast immer auf eine falsche Baudrate hin, ein gesetztes `UCOE` darauf, dass die ISR zu selten läuft.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Baudrate berechnen
@@ -126,6 +134,8 @@ Beide Zeilen schneiden ab, sie runden nicht: Die Integer-Division verwirft den R
 
 **Rechnen Sie das für Ihre Taktfrequenz und 57600 Baud nach** – Sie brauchen die Zahlen für die Messung am Analog Discovery.
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Rahmenerkennung im Datenstrom
@@ -141,6 +151,8 @@ Wer mehr als einzelne Zeichen überträgt, braucht deshalb eine Verabredung auf 
 Das bereitgestellte Modul verwendet die ersten beiden: Der Empfänger verwirft eintreffende Zeichen, bis die vereinbarte Sync-Folge erkannt ist, und sammelt danach genau `frameLen` Bytes.
 
 Der Sonderfall, über den man dabei stolpert: Passt ein Zeichen nicht zum erwarteten Sync-Byte, könnte es trotzdem selbst der *Beginn* einer neuen Sync-Folge sein. Wer in diesem Fall einfach auf Position 0 zurücksetzt, verliert jeden zweiten Rahmen.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 
@@ -165,6 +177,8 @@ Nach `halUSCIA0Init()` ist der Empfang zunächst **aus**. Er wird erst mit `halU
 > **Achtung:** Die übergebenen Arrays müssen gültig bleiben, bis die Übertragung abgeschlossen ist. Das Modul merkt sich den **Zeiger**, nicht den Inhalt. Eine lokale Variable in einer Funktion, die vorher zurückkehrt, führt zu Datenmüll auf der Leitung – und zu einem Fehler, der sich nur sporadisch zeigt.
 
 Beide Richtungen laufen über dieselbe ISR, unterschieden über `UCA0IV`. Der Sende-Interrupt wird beim Anstoßen einer Übertragung freigegeben und am Ende wieder abgeschaltet – sonst würde er dauerhaft feuern, weil ein leerer Sendepuffer immer eine Anforderung bedeutet.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen) · [[AUFGABE] Funktionsdiagramm der vorgegebenen Module](README.md#aufgabe-funktionsdiagramm-der-vorgegebenen-module)
 
 ---
 
@@ -196,6 +210,8 @@ Das Modul greift per `extern` darauf zu. Daraus folgen zwei Dinge:
 
 > **Zu beantworten:** Welche Einschränkung handelt man sich damit ein, sobald ein zweites Modul dieselben Variablen benutzt?
 
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
+
 ---
 
 ## Wer initialisiert den UART?
@@ -213,6 +229,8 @@ main()
 Ab Einheit 7 übernimmt ein Modul des Driver Layers die Umschaltung zwischen den dann zwei Wegen, und der übrige Code merkt davon nichts. Dann wandert der Init-Aufruf aus `halInit()` dorthin.
 
 Das ist die einzige Stelle im Projekt, an der ein HAL-Modul nicht in `halInit()` initialisiert wird – und sie ist leicht zu übersehen.
+
+↩ Zurück zu [[AUFGABE] UART und I2C in Betrieb nehmen](README.md#aufgabe-uart-und-i2c-in-betrieb-nehmen)
 
 ---
 

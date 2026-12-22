@@ -84,6 +84,8 @@ Nach jedem Kopieren **F5** im Projektbaum.
 
 Die vorgegebenen Module brauchen Pins und eine Funktion, die es in Ihrem HAL noch nicht gibt. Den ADC löst künftig `TB0.1` aus; der CCR0-Interrupt aus Einheit 3 entfällt damit.
 
+> **Vorher lesen:** ➡ [Sequenz und Auslöser](ADC12.md#sequenz-und-auslöser)
+
 ### [AUFGABE] Modifikationen für ADC und DMA: Pins und TB0.1 einrichten
 
 1. **Pins aus dem Schaltplan** ermitteln, in `halGPIO.h` als Makros anlegen und in `halGPIOInit()` konfigurieren:
@@ -123,7 +125,7 @@ Die vorgegebenen Module brauchen Pins und eine Funktion, die es in Ihrem HAL noc
 
 Der ADC wandelt bei jeder Flanke von `TB0.1` die Kanäle A0 bis A3. Die DMA kopiert die vier Ergebnisse nach `sensor_Data.ADCBuffer`, die vorgegebene DMA-ISR mittelt nach `ADCFiltered`. Gelesen wird nur über `halADC12GetValue(kanal)`, mit `ADC_CH_IR1` … `ADC_CH_IR3` und `ADC_CH_VBAT`.
 
-> ➡ **[Der ADC12_A am MSP430](ADC12.md)** · ➡ **[DMA am MSP430](DMA.md)**
+> **Vorher lesen:** ➡ [Der ADC12_A am MSP430](ADC12.md) · ➡ [DMA am MSP430](DMA.md)
 
 ### [AUFGABE] ADC und DMA einbinden
 
@@ -163,7 +165,7 @@ Die drei VL53L1X liefern den Abstand in mm über I2C. Der vorgegebene Treiber ve
   <img src="./media/tofBlock.png" alt="Funktionsblockdiagramm: driverTof, ST-Bibliothek, halUSCIB0 und halGPIO, drei VL53L1X an I2C und XSHUT" width="650">
 </p>
 
-> ➡ **[Die ToF-Sensoren](ToF.md)**
+> **Vorher lesen:** ➡ [Die ToF-Sensoren](ToF.md)
 
 ### [AUFGABE] ToF-Sensoren einbinden
 
@@ -221,6 +223,8 @@ Die drei VL53L1X liefern den Abstand in mm über I2C. Der vorgegebene Treiber ve
 | `driverSensorsBatteryLow()` | **selbst** (TODO 4) |
 
 Die IR-Abstände werden über die vorgegebenen Lookup-Tables umgerechnet. Sie gelten für die Einbaulage, in der gemessen wurde – wer einen IR-Sensor umbaut, kalibriert ihn mit dem MATLAB-Skript neu ([ADC12.md – Kalibrieren mit MATLAB](ADC12.md#kalibrieren-mit-matlab)).
+
+> **Vorher lesen:** ➡ [Die Sharp-Sensoren](ADC12.md#die-sharp-sensoren) · ➡ [Lookup-Table](ADC12.md#lookup-table) · ➡ [Kalibrieren mit MATLAB](ADC12.md#kalibrieren-mit-matlab) · ➡ [Spannungsteiler](ADC12.md#spannungsteiler) · ➡ [ToF: Einstellungen nach dem Init](ToF.md#einstellungen-nach-dem-init)
 
 ### [AUFGABE] driverSensors erweitern
 

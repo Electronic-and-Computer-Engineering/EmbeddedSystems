@@ -22,6 +22,8 @@ Dass daraus Frames werden, ist allein eine **Vereinbarung** – und wer sie besi
 
 Die Lösung ist ein **Frame**: eine feste Struktur mit erkennbarem Anfang, bekannter Länge und erkennbarem Ende. Der Empfangsteil in `halUSCIA0` sucht bereits nach einem Sync-Muster – jetzt bekommt dieses Muster einen Inhalt.
 
+↩ Zurück zu [[AUFGABE] driverComInit – Kommunikation starten](README.md#aufgabe-drivercominit--kommunikation-starten)
+
 ---
 
 ## Wer die Vereinbarung besitzt
@@ -78,6 +80,8 @@ Beim Senden übergeben Sie die Daten, beim Empfangen einmal vorher die Form:
 
 Beachten Sie das Wort in der letzten Zelle: `halComGetFrame()` liest nicht, sie **entnimmt**. Nach dem Aufruf ist der Frame aus dem Puffer verschwunden, ein zweiter Aufruf liefert 0. Jeder Frame kommt genau einmal bei Ihnen an – was Sie nicht auspacken, ist weg.
 
+↩ Zurück zu [[AUFGABE] driverComInit – Kommunikation starten](README.md#aufgabe-drivercominit--kommunikation-starten)
+
 ---
 
 ## Die beiden Frameformate
@@ -110,6 +114,8 @@ Die feste Länge nimmt Ihnen in dieser Einheit eine ganze Fehlerklasse ab: Es gi
 
 > **Warum das Frameende prüfen, wenn der Anfang doch schon erkannt wurde?** Weil das Sync-Muster auch mitten in den Nutzdaten auftauchen kann. Ein Sensorwert von **18515** wird als die beiden Bytes 72 und 83 übertragen – und das sind genau die ASCII-Codes von `'H'` und `'S'`. Der Empfänger hält diese zwei Datenbytes für einen Frameanfang und beginnt an der falschen Stelle. Erst die Prüfung des Frameendes deckt das auf: Dort steht dann kein `'E'`, `'H'`, und der Frame wird verworfen statt falsch ausgewertet.
 
+↩ Zurück zu [[AUFGABE] driverComSend – Frame packen](README.md#aufgabe-drivercomsend--frame-packen) · [[AUFGABE] driverComReceive – Frame auspacken](README.md#aufgabe-drivercomreceive--frame-auspacken)
+
 ---
 
 ## Ein Zahlenwert, zwei Bytes
@@ -140,6 +146,8 @@ Was dabei schiefgehen kann, sieht man am besten an echten Zahlen. Nehmen Sie den
 
 Zwei der vier Werte sind unauffällig: Bei 0 und 65535 sind beide Bytes gleich, da fällt eine Vertauschung nicht auf. Bei 4095 und −40 schon, und zwar sofort und ohne Rechnerei. Genau deshalb stehen diese vier Zahlen im Testsatz.
 
+↩ Zurück zu [[AUFGABE] driverComSend – Frame packen](README.md#aufgabe-drivercomsend--frame-packen)
+
 ---
 
 ## Negative Zahlen
@@ -164,6 +172,8 @@ end
 Im MATLAB-Skript steht dafür die Variable `SIGNED`: ein Eintrag je Wert, `1` bedeutet „diesen als vorzeichenbehaftet lesen". Beim Testsatz ist das nur der letzte.
 
 Das ist keine Notlösung, sondern genau das, was jedes Protokoll tut. Die Bedeutung von Bits steht in der Vereinbarung zwischen den beiden Seiten, nicht in den Bits selbst. Dieselbe Frage stellt sich in Einheit 7 noch einmal beim VL53L1X, dort in der Gegenrichtung.
+
+↩ Zurück zu [[AUFGABE] driverComSend – Frame packen](README.md#aufgabe-drivercomsend--frame-packen)
 
 ---
 
@@ -201,6 +211,8 @@ Drei Dinge folgen daraus:
 
 **Beide können nicht gleichzeitig laufen.** Die beiden UART-Module teilen sich ihren Empfangs- und Sendezustand in `halSharedUART.h` – das ist die Datei, die Ihnen in Einheit 5 schon begegnet ist und deren Zweck jetzt sichtbar wird. Ein Empfangspuffer statt zweier, zugunsten des Speichers.
 
+↩ Zurück zu [[AUFGABE] driverComInit – Kommunikation starten](README.md#aufgabe-drivercominit--kommunikation-starten)
+
 ---
 
 ## Der zweite UART
@@ -218,6 +230,8 @@ Die niedrigere Baudrate am Bluetooth ist kein Zufall: Viele Module laufen ab Wer
 Der Unterschied bei den Pins ist der Grund, warum für diesen UART **kein Port-Mapping** nötig ist: P8.2 und P8.3 tragen die UCA1-Funktion fest, dort genügt das `PxSEL`-Bit. Das Schlüsselregister `PMAPKEYID` aus Einheit 5 brauchen Sie hier nicht.
 
 > **Vergleichen Sie die beiden Empfangszweige Zeile für Zeile.** Sie sind fast identisch – an einer Stelle aber nicht. Spielen Sie beide Varianten von Hand durch: Sync-Muster `'H','S'`, eintreffender Zeichenstrom `H H S …`. Welche der beiden erkennt den Frame, welche nicht, und woran liegt es? Das ist genau der Fall aus dem Kasten oben, diesmal im Code.
+
+↩ Zurück zu [[AUFGABE] driverComInit – Kommunikation starten](README.md#aufgabe-drivercominit--kommunikation-starten)
 
 ---
 
@@ -265,6 +279,8 @@ Zwei Dinge sind zu beachten. `pyserial` und `matplotlib` müssen installiert sei
 Ohne Fahrzeug lässt sich die Oberfläche mit `python ccMonitor.py --demo` ansehen, und `python ccMonitor.py --selftest` prüft Packen und Auspacken gegen genau den Testsatz, der weiter oben in der Tabelle steht – ohne Port, ohne Fenster.
 
 In beiden Werkzeugen steht dieselbe Vereinbarung wie in Ihrem C-Code, und in beiden steht sie an genau einer Stelle. Das ist der praktische Teil dessen, was im Abschnitt über die Frameformate steht: Was nicht im Frame steht, muss gepflegt werden.
+
+↩ Zurück zu [[AUFGABE] driverComSend – Frame packen](README.md#aufgabe-drivercomsend--frame-packen)
 
 ---
 

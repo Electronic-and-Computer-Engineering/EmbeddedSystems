@@ -79,6 +79,8 @@ Diese Tests hinterlassen weniger als die bisherigen – sie fassen keine Registe
 
 > **Bei der Überprüfung** sprechen wir über Ihre Testfälle: **warum** Sie etwas **wie** geprüft haben und welche Fälle Vorrang haben.
 
+↩ Zurück zu [Testing in Einheit 6](../README.md#testing)
+
 ---
 
 [⬆ Zurück zur Aufgabenstellung](../README.md)

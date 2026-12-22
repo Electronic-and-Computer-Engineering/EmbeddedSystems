@@ -158,6 +158,8 @@ void main(void)
 
 Die Tests laufen einmal beim Start, danach arbeitet das Programm normal weiter — die Taster funktionieren anschließend wie gewohnt. Zum Abschalten genügt es, die Zeile `#define RUN_TESTS` auszukommentieren.
 
+↩ Zurück zu [Testing Einheit 3](../../Kapitel_03_TimerB0/Testing/Testing.md) · [Einheit 5](../../Kapitel_05_Schnittstellen/Testing/Testing.md) · [Einheit 6](../../Kapitel_06_Display_Kommunikation/Testing/Testing.md) · [Einheit 7](../../Kapitel_07_Sensorik/Testing/Testing.md)
+
 ---
 
 ## Testlauf
@@ -290,5 +292,7 @@ Prüfen Sie zuerst, ob die Interrupts überhaupt freigegeben sind: `__enable_int
 ---
 
 In der nächsten Einheit schreiben Sie eigene Testfälle und ergänzen damit die bereitgestellte Suite.
+
+↩ Zurück zu [Testing in Einheit 2](../README.md#testing)
 
 [⬆ Zurück zur Aufgabenstellung](../README.md)
