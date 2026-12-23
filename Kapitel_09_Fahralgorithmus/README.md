@@ -3,6 +3,20 @@
 
 Ab dieser Einheit fahren Sie selbst. Wie Ihr Algorithmus aussieht, entscheiden Sie. Dieses Kapitel ist eine Sammlung von Tipps und ein vollständiges Beispiel – nichts davon ist Pflicht, nichts davon wird abgeprüft.
 
+## Simulator für Test und Entwicklung
+
+Ein **Open-Source-Simulator** wurde für die Studierenden entwickelt:  
+**CrazyCarSim**: [https://github.com/Electronic-and-Computer-Engineering/CrazyCarSim](https://github.com/Electronic-and-Computer-Engineering/CrazyCarSim)
+
+Features:
+
+- Simulierte Sensorwerte (IR, Drehzahl)
+- Konfigurierbare Streckenführung
+- Integration eigener Algorithmen
+- Echtzeit-Auswertung und Visualisierung
+
+> Empfohlen zur Validierung der Algorithmen **vor dem Einsatz auf echter Hardware**.
+
 ## Inhalt
 - [Das Reglement in Kürze](#das-reglement-in-kürze)
 - [Das Beispiel: ein Wandfolger](#das-beispiel-ein-wandfolger)
@@ -14,6 +28,9 @@ Ab dieser Einheit fahren Sie selbst. Wie Ihr Algorithmus aussieht, entscheiden S
 - [Referenzen](#referenzen)
 
 > **VORSICHT:** Neues zuerst aufgebockt prüfen. Auf der Strecke mit kleinem Gas beginnen und die Stopptaste in Reichweite haben: Das Fahrzeug fährt, bis STOPP kommt.
+
+## Video
+- [Crazy Car Algorithmic Video](https://youtu.be/BgQ-2mav-24?si=Hhmz0GyEwqejlKwW)
 
 ---
 
